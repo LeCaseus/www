@@ -154,9 +154,11 @@ a {
   0% {
     box-shadow: 0 0 0 0 var(--pulse_colour, var(--signal_soft));
   }
+
   70% {
     box-shadow: 0 0 0 12px transparent;
   }
+
   100% {
     box-shadow: 0 0 0 0 transparent;
   }
@@ -282,7 +284,7 @@ a {
 
 .module_stack {
   display: grid;
-  grid-template-rows: auto 1fr;
+  grid-template-rows: 3fr 1fr;
   gap: 16px;
 }
 
@@ -691,12 +693,15 @@ a {
   100% {
     opacity: 1;
   }
+
   23% {
     opacity: 0.93;
   }
+
   44% {
     opacity: 0.95;
   }
+
   69% {
     opacity: 0.94;
   }
@@ -708,13 +713,16 @@ a {
   100% {
     background-position: 0 0;
   }
+
   15%,
   80% {
     background-position: 0 1px;
   }
+
   30% {
     background-position: 0 3px;
   }
+
   60% {
     background-position: 0 2px;
   }
@@ -748,18 +756,23 @@ body[data-shell="dashboard"] {
 .status_bar {
   grid-area: status;
 }
+
 .doc_strip {
   grid-area: doc;
 }
+
 .side_panel {
   grid-area: left;
 }
+
 .app_main {
   grid-area: main;
 }
+
 .nav_panel {
   grid-area: right;
 }
+
 .footer_bar {
   grid-area: footer;
 }
@@ -931,9 +944,11 @@ body[data-shell="dashboard"] {
 .vital_chip_cyan {
   --chip: var(--cyan);
 }
+
 .vital_chip_violet {
   --chip: var(--violet);
 }
+
 .vital_chip_yellow {
   --chip: var(--yellow);
 }
@@ -1678,24 +1693,31 @@ body[data-shell="dashboard"] {
 .level_badge[data-lvl="info"] {
   color: var(--signal);
 }
+
 .level_badge[data-lvl="warn"] {
   color: var(--warn);
 }
+
 .level_badge[data-lvl="note"] {
   color: var(--mute);
 }
+
 .level_badge[data-lvl="article"] {
   color: var(--yellow);
 }
+
 .level_badge[data-lvl="like"] {
   color: var(--violet);
 }
+
 .level_badge[data-lvl="reply"] {
   color: var(--cyan);
 }
+
 .level_badge[data-lvl="quote"] {
   color: var(--ink);
 }
+
 .level_badge[data-lvl="image"] {
   color: var(--red);
 }
@@ -1703,15 +1725,19 @@ body[data-shell="dashboard"] {
 [data-category="census"] {
   --category_colour: var(--signal);
 }
+
 [data-category="attachments"] {
   --category_colour: var(--violet);
 }
+
 [data-category="case notes"] {
   --category_colour: var(--yellow);
 }
+
 [data-category="assessments"] {
   --category_colour: var(--cyan);
 }
+
 [data-category="laboratory"] {
   --category_colour: var(--warn);
 }
@@ -1720,90 +1746,119 @@ body[data-shell="dashboard"] {
 [data-tag="performativity"] {
   --tag_hue: 0;
 }
+
 [data-tag="longevity"] {
   --tag_hue: 4;
 }
+
 [data-tag="grief"] {
   --tag_hue: 8;
 }
+
 [data-tag="anime"] {
   --tag_hue: 12;
 }
+
 [data-tag="heartbreak"] {
   --tag_hue: 16;
 }
+
 [data-tag="cinema"] {
   --tag_hue: 20;
 }
+
 [data-tag="closure"] {
   --tag_hue: 24;
 }
+
 [data-tag="music"] {
   --tag_hue: 28;
 }
+
 [data-tag="letting go"] {
   --tag_hue: 32;
 }
+
 [data-tag="gaming"] {
   --tag_hue: 36;
 }
+
 [data-tag="loneliness"] {
   --tag_hue: 40;
 }
+
 [data-tag="humor"] {
   --tag_hue: 44;
 }
+
 [data-tag="withdrawal"] {
   --tag_hue: 48;
 }
+
 [data-tag="food"] {
   --tag_hue: 52;
 }
+
 [data-tag="burnout"] {
   --tag_hue: 56;
 }
+
 [data-tag="coffee"] {
   --tag_hue: 60;
 }
+
 [data-tag="worries"] {
   --tag_hue: 64;
 }
+
 [data-tag="quote"] {
   --tag_hue: 68;
 }
+
 [data-tag="stagnation"] {
   --tag_hue: 72;
 }
+
 [data-tag="language"] {
   --tag_hue: 76;
 }
+
 [data-tag="validation"] {
   --tag_hue: 80;
 }
+
 [data-tag="culture"] {
   --tag_hue: 84;
 }
+
 [data-tag="nostalgia"] {
   --tag_hue: 88;
 }
+
 [data-tag="dating"] {
   --tag_hue: 96;
 }
+
 [data-tag="carnival2026"] {
   --tag_hue: 100;
 }
+
 [data-tag="family"] {
   --tag_hue: 104;
 }
+
 [data-tag="dedicember"] {
   --tag_hue: 108;
 }
+
 [data-tag="friendship"] {
   --tag_hue: 112;
 }
+
 [data-tag="personal"] {
   --tag_hue: 116;
 }
+
 [data-tag="empathy"] {
   --tag_hue: 120;
 }
@@ -1812,75 +1867,99 @@ body[data-shell="dashboard"] {
 [data-tag="blogging"] {
   --tag_hue: 126;
 }
+
 [data-tag="guestbook"] {
   --tag_hue: 134;
 }
+
 [data-tag="hwc"] {
   --tag_hue: 142;
 }
+
 [data-tag="rss"] {
   --tag_hue: 150;
 }
+
 [data-tag="webmentions"] {
   --tag_hue: 158;
 }
+
 [data-tag="ssg"] {
   --tag_hue: 166;
 }
+
 [data-tag="relaxation"] {
   --tag_hue: 170;
 }
+
 [data-tag="indieweb"] {
   --tag_hue: 174;
 }
+
 [data-tag="sleep"] {
   --tag_hue: 178;
 }
+
 [data-tag="small web"] {
   --tag_hue: 182;
 }
+
 [data-tag="self-hosting"] {
   --tag_hue: 190;
 }
+
 [data-tag="mundanity"] {
   --tag_hue: 194;
 }
+
 [data-tag="homelab"] {
   --tag_hue: 198;
 }
+
 [data-tag="ph"] {
   --tag_hue: 202;
 }
+
 [data-tag="linux"] {
   --tag_hue: 206;
 }
+
 [data-tag="networking"] {
   --tag_hue: 214;
 }
+
 [data-tag="work"] {
   --tag_hue: 218;
 }
+
 [data-tag="hardware"] {
   --tag_hue: 222;
 }
+
 [data-tag="programming"] {
   --tag_hue: 230;
 }
+
 [data-tag="webdev"] {
   --tag_hue: 238;
 }
+
 [data-tag="troubleshooting"] {
   --tag_hue: 246;
 }
+
 [data-tag="escapism"] {
   --tag_hue: 250;
 }
+
 [data-tag="analytics"] {
   --tag_hue: 254;
 }
+
 [data-tag="dream"] {
   --tag_hue: 258;
 }
+
 [data-tag="design"] {
   --tag_hue: 262;
 }
@@ -1889,66 +1968,87 @@ body[data-shell="dashboard"] {
 [data-tag="privacy"] {
   --tag_hue: 270;
 }
+
 [data-tag="philosophy"] {
   --tag_hue: 274;
 }
+
 [data-tag="ownership"] {
   --tag_hue: 278;
 }
+
 [data-tag="free will"] {
   --tag_hue: 282;
 }
+
 [data-tag="ai"] {
   --tag_hue: 286;
 }
+
 [data-tag="identity"] {
   --tag_hue: 290;
 }
+
 [data-tag="slop"] {
   --tag_hue: 294;
 }
+
 [data-tag="critical thinking"] {
   --tag_hue: 298;
 }
+
 [data-tag="ads"] {
   --tag_hue: 302;
 }
+
 [data-tag="accountability"] {
   --tag_hue: 306;
 }
+
 [data-tag="socials"] {
   --tag_hue: 310;
 }
+
 [data-tag="education"] {
   --tag_hue: 314;
 }
+
 [data-tag="doomscrolling"] {
   --tag_hue: 318;
 }
+
 [data-tag="learning"] {
   --tag_hue: 322;
 }
+
 [data-tag="capitalism"] {
   --tag_hue: 326;
 }
+
 [data-tag="science"] {
   --tag_hue: 330;
 }
+
 [data-tag="politics"] {
   --tag_hue: 334;
 }
+
 [data-tag="mindset"] {
   --tag_hue: 338;
 }
+
 [data-tag="control"] {
   --tag_hue: 342;
 }
+
 [data-tag="mental health"] {
   --tag_hue: 346;
 }
+
 [data-tag="hypocrisy"] {
   --tag_hue: 350;
 }
+
 [data-tag="resilience"] {
   --tag_hue: 354;
 }
@@ -2996,6 +3096,7 @@ body[data-shell="dashboard"] {
   from {
     background-position-x: 0;
   }
+
   to {
     background-position-x: -256px;
   }
@@ -3005,10 +3106,12 @@ body[data-shell="dashboard"] {
   0% {
     transform: scale(0);
   }
+
   50% {
     opacity: 1;
     filter: brightness(1.5);
   }
+
   100% {
     transform: scale(1.4);
     opacity: 0;
