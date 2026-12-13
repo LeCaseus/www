@@ -2317,6 +2317,15 @@ body[data-shell="dashboard"] {
   color: var(--mute);
 }
 
+/* ---------- embeds ---------- */
+
+.embed_frame {
+  width: 100%;
+  min-height: 520px;
+  border: var(--border);
+  background: var(--paper_2);
+}
+
 /* ---------- message forms and lists (guestbook, comments) ---------- */
 
 .message_form {
@@ -3254,6 +3263,7 @@ body[data-shell="dashboard"] {
 .model_viewer,
 .terminal,
 .message_form_actions button,
+.embed_frame,
 .nav_link:hover,
 .nav_link.is_active,
 .menu_item:hover,

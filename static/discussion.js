@@ -70,6 +70,16 @@ function render_comment(message) {
   );
 }
 
+function reacji_of(mention) {
+  if (mention.type !== "like") return "";
+  const content = (mention.content || "").trim();
+  const is_single_emoji =
+    /^\p{Extended_Pictographic}(?:\uFE0F|\p{Emoji_Modifier}|\u200D\p{Extended_Pictographic})*$/u.test(
+      content,
+    );
+  return is_single_emoji ? content : "";
+}
+
 function render_mention(mention) {
   const name = mention.author_name?.trim() || "someone";
   const name_html =
@@ -85,8 +95,10 @@ function render_mention(mention) {
     );
   }
 
-  const { level, text } =
+  const { level, text: label_text } =
     webmention_labels[mention.type] ?? webmention_labels.mention;
+  const reacji = reacji_of(mention);
+  const text = reacji ? `reacted ${reacji}:` : label_text;
   const badge = `<span class="level_badge" data-lvl="${level}">${text}</span>`;
   const source_html = render_link(mention.source, mention.source);
   const is_like_or_repost =

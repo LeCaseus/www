@@ -102,10 +102,10 @@ func run_command(args []string) error {
 		}
 		return run_photos(args[1:])
 	case "like":
-		if len(args) != 2 {
+		if len(args) < 2 || len(args) > 3 {
 			return err_usage
 		}
-		return run_like(args[1])
+		return run_like(args[1], strings.Join(args[2:], ""))
 	case "repost":
 		if len(args) != 2 {
 			return err_usage
@@ -126,7 +126,7 @@ func print_usage() {
 	fmt.Fprintln(os.Stderr, "  publish blog <path-to-md-file-in-posts-dir>")
 	fmt.Fprintln(os.Stderr, "  publish note")
 	fmt.Fprintln(os.Stderr, "  publish photos <image>...")
-	fmt.Fprintln(os.Stderr, "  publish like <url>")
+	fmt.Fprintln(os.Stderr, "  publish like <url> [emoji]")
 	fmt.Fprintln(os.Stderr, "  publish repost <url>")
 	fmt.Fprintln(os.Stderr, "  publish mention <source-url-on-this-site> <target-url>...")
 }
@@ -293,7 +293,7 @@ func copy_file(source_path, destination_path string) error {
 	return destination.Close()
 }
 
-func run_like(target_url string) error {
+func run_like(target_url, reacji string) error {
 	if err := check_http_url(target_url); err != nil {
 		return err
 	}
@@ -303,6 +303,9 @@ func run_like(target_url string) error {
 	}
 
 	body := fmt.Sprintf("Chezter liked %s.", markdown_link(page_title(page_html, target_url), target_url))
+	if reacji != "" {
+		body = reacji
+	}
 	return publish_note(body, default_level, []string{}, target_url, "like")
 }
 
