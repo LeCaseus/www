@@ -31,8 +31,9 @@
 <link rel="{{ .Rel }}" type="{{ .MediaType.Type }}" href="{{ .Permalink }}" title="{{ $.Title }}" />{{ end }}{{ end }}
 {{ with .Site.GetPage "/photos" }}{{ with .OutputFormats.Get "atom" }}
 <link rel="alternate" type="application/atom+xml" title="Chezter's Photos" href="{{ .Permalink }}" />{{ end }}{{ end }}
-<link rel="authorization_endpoint" href="https://indieauth.com/auth">
-<link rel="token_endpoint" href="https://tokens.indieauth.com/token">
+<link rel="authorization_endpoint" href="https://indiekey.id/s/fzmqsamtn79dxs8a/auth">
+<link rel="token_endpoint" href="https://indiekey.id/token">
+<link rel="indieauth-metadata" href="https://indiekey.id/.well-known/oauth-authorization-server/s/fzmqsamtn79dxs8a">
 <script>
   (function () {
     var loaded = false;
