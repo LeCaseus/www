@@ -222,6 +222,53 @@ export function init_hero_ecg() {
   setInterval(update_bpm, 700);
 }
 
+export function init_eeg_trace() {
+  const eeg_svg = document.querySelector(".ecg_framed svg");
+  if (!eeg_svg) return;
+
+  const width = 400;
+  const baseline_y = 42;
+  const amplitude = 34;
+  const units_per_sample = 1.5;
+  const scroll_speed = 60;
+
+  const path = eeg_svg.querySelector("path");
+  let samples = null;
+  let scroll_offset = 0;
+  let last_frame_time = 0;
+
+  const draw_path = () => {
+    const first_index = Math.floor(scroll_offset / units_per_sample);
+    const shift = scroll_offset % units_per_sample;
+    let d = "";
+    for (
+      let x = -shift, i = first_index;
+      x <= width;
+      x += units_per_sample, i++
+    ) {
+      const y = baseline_y - samples[i % samples.length] * amplitude;
+      d += `${d ? "L" : "M"}${x.toFixed(1)} ${y.toFixed(1)} `;
+    }
+    path.setAttribute("d", d);
+  };
+
+  const animate = (time) => {
+    scroll_offset += (scroll_speed * (time - last_frame_time)) / 1000;
+    last_frame_time = time;
+    draw_path();
+    requestAnimationFrame(animate);
+  };
+
+  fetch("/assets/eeg_waveform/eeg_loop.json")
+    .then((response) => response.json())
+    .then((data) => {
+      samples = data.samples;
+      last_frame_time = performance.now();
+      requestAnimationFrame(animate);
+    })
+    .catch(() => {});
+}
+
 export function init_shell_toggle() {
   const checkbox = document.querySelector("[data-shell-toggle]");
   const root = document.documentElement;
