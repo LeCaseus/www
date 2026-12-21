@@ -1,7 +1,7 @@
 <header class="status_bar" role="banner">
   <div class="status_bar_left">
     <span class="pulse_dot" aria-hidden="true"></span>
-    ELECTRODES CONNECTED
+    <span class="status_bar_label">ELECTRODES CONNECTED</span>
   </div>
   <div class="status_bar_center">{{ .Params.statusline }}</div>
   <div class="status_bar_right">
@@ -9,6 +9,7 @@
     <label class="theme_switch" aria-label="Toggle shell">
       <input type="checkbox" class="theme_switch_input" data-shell-toggle data-umami-event="shell-toggle" />
     </label>
+    {{ partial "shell-blog-nav-trigger.html" . }}
     {{ partial "shell-mobilenav.html" . }}
   </div>
 </header>

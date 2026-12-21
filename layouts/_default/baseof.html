@@ -11,11 +11,8 @@
   
   {{ partial "shell-header.html" . }}
   {{ partial "shell-docstrip.html" . }}
-  {{ if eq .Section "posts" }}
+  {{ if ne .Section "posts" }}{{ partial "shell-speccol.html" . }}{{ end }}
   {{ partial "shell-speccol-blog.html" . }}
-  {{ else }}
-  {{ partial "shell-speccol.html" . }}
-  {{ end }}
 
   <main class="app_main">
     {{ block "main" . }}{{ end }}
@@ -32,6 +29,7 @@
   <!-- <script src="https://cdn.jsdelivr.net/npm/@erikwatson/snowfall@4.5.3/dist/index.umd.min.js"></script> -->
   <!-- <script src="/xmas_snowfall.js"></script> -->
 
+  <script type="module" src="/blog-list.js"></script>
   {{ block "scripts" . }}{{ end }}
 </body>
 

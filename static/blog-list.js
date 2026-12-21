@@ -1,11 +1,7 @@
-import { init_shell, matches_tags, init_tag_chips } from "/shared.js";
-
-init_shell();
+import { matches_tags, init_tag_chips } from "/shared.js";
 
 const search_storage_key = "cv.blogSearch";
 const tags_storage_key = "cv.blogActiveTags";
-const nav_scroll_storage_key = "cv.blogNavScroll";
-const panel = document.querySelector(".side_panel_blog");
 
 let post_texts = new Map();
 let text_index_requested = false;
@@ -98,52 +94,4 @@ function init_search_and_filters() {
   search_changed();
 }
 
-function init_scroll_memory() {
-  panel.scrollTop = Number(sessionStorage.getItem(nav_scroll_storage_key));
-
-  let ticking = false;
-  panel.addEventListener(
-    "scroll",
-    () => {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(() => {
-        sessionStorage.setItem(nav_scroll_storage_key, panel.scrollTop);
-        ticking = false;
-      });
-    },
-    { passive: true },
-  );
-}
-
-function init_blog_nav_drawer() {
-  const backdrop = document.querySelector("[data-blog-nav-backdrop]");
-  const trigger_button = document.querySelector("[data-blog-nav-trigger]");
-  const nav_toggle = document.getElementById("mobile-nav-check");
-
-  const set_drawer_open = (is_open) => {
-    if (is_open) nav_toggle.checked = false;
-    panel.classList.toggle("is_open", is_open);
-    backdrop.classList.toggle("is_open", is_open);
-    trigger_button.setAttribute("aria-expanded", String(is_open));
-  };
-
-  nav_toggle.addEventListener("change", () => {
-    if (nav_toggle.checked) set_drawer_open(false);
-  });
-
-  trigger_button.addEventListener("click", () =>
-    set_drawer_open(!panel.classList.contains("is_open")),
-  );
-  backdrop.addEventListener("click", () => set_drawer_open(false));
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") set_drawer_open(false);
-  });
-  document.querySelectorAll(".blog_post_item").forEach((link) => {
-    link.addEventListener("click", () => set_drawer_open(false));
-  });
-}
-
 init_search_and_filters();
-init_scroll_memory();
-init_blog_nav_drawer();

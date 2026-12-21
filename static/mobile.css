@@ -100,16 +100,8 @@
   }
 
   .status_bar {
-    display: flex;
-    justify-content: space-between;
     gap: 8px;
     padding: 8px 12px;
-  }
-
-  .status_bar_left {
-    min-width: 0;
-    overflow: hidden;
-    white-space: nowrap;
   }
 
   .status_bar_right > span {
@@ -336,7 +328,6 @@
 
   .prose_post {
     margin-top: 12px;
-    font-size: 16px;
   }
 
   .link_row_centered {

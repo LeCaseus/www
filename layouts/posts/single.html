@@ -17,8 +17,6 @@
       <p class="p-summary post_lede">{{ .Params.summary }}</p>
     </header>
 
-    {{ partial "shell-blog-nav-trigger.html" . }}
-
     <aside class="post_heart" data-post-heart data-slug="{{ .Slug }}">
       <span class="post_heart_label">press me</span>
       <div class="heart_button" title="react to this post">
@@ -55,6 +53,6 @@
 {{ end }}
 
 {{ define "scripts" }}
-<script type="module" src="/blog-list.js"></script>
+<script type="module" src="/shell.js"></script>
 <script type="module" src="/reaction.js"></script>
 {{ end }}

@@ -1,5 +1,5 @@
-<div class="blog_nav_backdrop" data-blog-nav-backdrop aria-hidden="true"></div>
-<aside class="side_panel side_panel_blog" aria-label="Readings navigation">
+<label class="blog_nav_backdrop" for="blog-nav-check" aria-hidden="true"></label>
+<aside class="side_panel side_panel_blog{{ if ne .Section "posts" }} side_panel_drawer{{ end }}" aria-label="Readings navigation">
   {{ $posts := (where .Site.RegularPages "Section" "posts").ByDate.Reverse }}
   {{ $allTags := slice }}
   {{- range $posts }}{{ range .Params.tags }}{{ $allTags = $allTags | append . }}{{ end }}{{ end -}}
