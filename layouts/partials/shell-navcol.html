@@ -52,13 +52,10 @@
     }}
     {{ range $webrings }}
     <div class="webring_row">
-      {{ if .prev }}<a class="webring_step" href="{{ .prev }}" aria-label="Previous site in the {{ .name }} webring"
-        data-umami-event="webring-click" data-umami-event-ring="{{ .id }}" data-umami-event-action="previous">←</a>{{
+      {{ if .prev }}<a class="webring_step" href="{{ .prev }}" aria-label="Previous site in the {{ .name }} webring">←</a>{{
       else }}<span></span>{{ end }}
-      <a class="webring_name" href="{{ .hub }}" data-umami-event="webring-click" data-umami-event-ring="{{ .id }}"
-        data-umami-event-action="hub">{{ .name }}</a>
-      {{ if .next }}<a class="webring_step" href="{{ .next }}" aria-label="Next site in the {{ .name }} webring"
-        data-umami-event="webring-click" data-umami-event-ring="{{ .id }}" data-umami-event-action="next">→</a>{{ else
+      <a class="webring_name" href="{{ .hub }}">{{ .name }}</a>
+      {{ if .next }}<a class="webring_step" href="{{ .next }}" aria-label="Next site in the {{ .name }} webring">→</a>{{ else
       }}<span></span>{{ end }}
     </div>
     {{ end }}

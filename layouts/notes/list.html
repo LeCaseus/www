@@ -8,8 +8,7 @@
     <p>
       Welcome to my running record of shorter thoughts, passing observations, and things encountered elsewhere on the
       web with entries including original notes and my outgoing webmentions. This is an independently maintained social
-      feed, published on my own site first and syndicated elsewhere later. <a href="https://indieweb.org/POSSE"
-        data-umami-event="outbound-link" data-umami-event-target="posse">(POSSE.)</a>
+      feed, published on my own site first and syndicated elsewhere later. <a href="https://indieweb.org/POSSE">(POSSE.)</a>
     </p>
   </div>
 </section>
@@ -28,15 +27,13 @@
   </div>
   {{ if $uniqueTags }}
   <div class="tag_dropdown tag_dropdown_popover">
-    <input type="checkbox" id="notes-tag-toggle" class="tag_dropdown_toggle"
-      data-umami-event="notes-tag-dropdown-toggle" />
+    <input type="checkbox" id="notes-tag-toggle" class="tag_dropdown_toggle" />
     <label for="notes-tag-toggle" class="tag_dropdown_summary">
       <span>FILTER BY TAG</span><span class="tag_dropdown_arrow">▾</span>
     </label>
     <div class="tag_list" data-notes-tag-list>
       {{ range $uniqueTags }}
-      <button type="button" class="tag_chip tag_chip_pill" data-tag="{{ . }}" data-umami-event="notes-tag-filter"
-        data-umami-event-tag="{{ . }}">
+      <button type="button" class="tag_chip tag_chip_pill" data-tag="{{ . }}">
         <span class="tag_chip_label">{{ . }}</span>
         <span class="tag_chip_count">{{ len (where $notes "Params.tags" "intersect" (slice .)) }}</span>
       </button>
@@ -67,10 +64,9 @@
       {{ end }}
       <div class="note_card_footer">
         <a class="u-url u-uid action_button" href="{{ .RelPermalink }}">open [↵]</a>
-        <a class="action_button" href="{{ .RelPermalink }}#discussion" data-umami-event="note-comment-click">comment
+        <a class="action_button" href="{{ .RelPermalink }}#discussion">comment
           [C]</a>
-        <button type="button" class="action_button" data-copy-link data-permalink="{{ .Permalink }}"
-          data-umami-event="note-copy-link">share [S]</button>
+        <button type="button" class="action_button" data-copy-link data-permalink="{{ .Permalink }}">share [S]</button>
       </div>
     </li>
     {{ end }}

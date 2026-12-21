@@ -28,7 +28,7 @@
         <input type="text" id="comment-fax" name="fax" tabindex="-1" autocomplete="off" />
       </div>
       <div class="message_form_actions">
-        <button type="submit" data-umami-event="comment-submit">post comment</button>
+        <button type="submit">post comment</button>
         <span class="message_form_status" role="status" aria-live="polite"></span>
       </div>
     </form>
@@ -43,8 +43,7 @@
     </p>
     {{ else }}
     <p>
-      this page accepts <a href="https://indieweb.org/Webmention" target="_blank" rel="noopener"
-        data-umami-event="outbound-link" data-umami-event-target="webmention">webmentions</a>, so a like, repost or
+      this page accepts <a href="https://indieweb.org/Webmention" target="_blank" rel="noopener">webmentions</a>, so a like, repost or
       reply from your own site will show up in the log above.
     </p>
     {{ end }}

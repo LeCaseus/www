@@ -34,22 +34,3 @@
 <link rel="authorization_endpoint" href="https://indiekey.id/s/fzmqsamtn79dxs8a/auth">
 <link rel="token_endpoint" href="https://indiekey.id/token">
 <link rel="indieauth-metadata" href="https://indiekey.id/.well-known/oauth-authorization-server/s/fzmqsamtn79dxs8a">
-<script>
-  (function () {
-    var loaded = false;
-    var interactions = ['pointerdown', 'pointermove', 'wheel', 'keydown', 'touchstart', 'scroll'];
-    function load_umami() {
-      if (loaded) return;
-      loaded = true;
-      interactions.forEach(function (name) {removeEventListener(name, load_umami, {capture: true});});
-      var script = document.createElement('script');
-      script.src = '/site_visits.js';
-      script.defer = true;
-      script.dataset.websiteId = '0ada5184-e307-4125-b5d6-e6b37861ce7c';
-      document.head.appendChild(script);
-    }
-    interactions.forEach(function (name) {
-      addEventListener(name, load_umami, {passive: true, capture: true});
-    });
-  })();
-</script>

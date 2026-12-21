@@ -10,28 +10,27 @@
 
   <input type="checkbox" id="speccol-blog-toggle" class="accordion_toggle" />
   <div class="blog_nav_section">
-    <label for="speccol-blog-toggle" class="panel_label accordion_summary" data-umami-event="blog-filters-toggle">
+    <label for="speccol-blog-toggle" class="panel_label accordion_summary">
       // SEARCH &amp; FILTERS
     </label>
     <div class="accordion_content">
       <input type="text" class="field field_compact" data-blog-search placeholder='grep -i "..."' autocomplete="off" />
       <div class="tag_dropdown tag_dropdown_stack">
         <input type="checkbox" id="blog-tags-toggle" class="tag_dropdown_toggle" />
-        <label for="blog-tags-toggle" class="tag_dropdown_summary" data-umami-event="blog-tags-toggle">
+        <label for="blog-tags-toggle" class="tag_dropdown_summary">
           <span>TAGS <span data-blog-tag-active-count hidden></span></span>
           <span class="tag_dropdown_arrow" aria-hidden="true">▾</span>
         </label>
         <div class="tag_list" data-blog-tag-list>
           {{ range $uniqueTags }}
-          <button type="button" class="tag_chip tag_chip_row" data-tag="{{ . }}" data-umami-event="blog-tag-filter"
-            data-umami-event-tag="{{ . }}">
+          <button type="button" class="tag_chip tag_chip_row" data-tag="{{ . }}">
             <span class="tag_chip_label">{{ . }}</span>
             <span class="tag_chip_count">{{ len (where $posts "Params.tags" "intersect" (slice .)) }}</span>
           </button>
           {{ end }}
         </div>
       </div>
-      <button type="button" class="action_button action_button_block" data-blog-clear-filters data-umami-event="blog-filters-clear"
+      <button type="button" class="action_button action_button_block" data-blog-clear-filters
         hidden>
         clear filters ×
       </button>

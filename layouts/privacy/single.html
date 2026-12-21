@@ -1,7 +1,7 @@
 {{ define "main" }}
 
 <section class="hero_intro" id="top" data-screen-label="15 Privacy">
-  <div class="hero_eyebrow">0x0015 · <span>ELECTRODES CONNECTED</span> · LEAD II · EFFECTIVE 2026-12-11 · v1.7</div>
+  <div class="hero_eyebrow">0x0015 · <span>ELECTRODES CONNECTED</span> · LEAD II · EFFECTIVE 2026-12-22 · v1.8</div>
   <h1>PRIVACY<br /><span class="hero_title_accent">POLICY<span class="hero_title_cursor">_</span></span></h1>
   <div class="intro_box links_underline">
     <div class="panel_label">// RECORD LOG</div>
@@ -18,12 +18,6 @@
   <div class="channel_label"><span class="channel_label_marker"></span><span>CH-15.1</span><strong>WHAT I KEEP</strong>
   </div>
   <div class="prose prose_page links_solid">
-    <p>
-      <strong>analytics.</strong> self-hosted umami. it records page URL, referrer, browser type, and an
-      approximate country from your IP. no cookies, no persistent visitor ID, no cross-site tracking. the script
-      doesn't even load until you interact with the page — move a mouse, scroll, tap, press a key — so bots and
-      instant bounces aren't recorded.
-    </p>
     <p>
       <strong>reactions (the ♥ on posts).</strong> your IP is hashed with HMAC-SHA-256 on receipt and only the hash is
       stored and tied to the post slug to stop duplicate reactions. the resulting code is kept, and it cannot be matched
@@ -61,9 +55,8 @@
   <div class="channel_label"><span class="channel_label_marker"></span><span>CH-15.2</span><strong>HOW LONG</strong></div>
   <div class="prose prose_page links_solid">
     <p>
-      everything i store, i keep indefinitely — analytics, reaction hashes, approved guestbook entries and
-      comments, approved webmentions. there's no auto-expiry. the reason is that traffic stats are only useful
-      if they're continuous, and guestbook entries are records of the site's history.
+      everything i store, i keep indefinitely: reaction hashes, approved guestbook entries and comments, and approved
+      webmentions. there's no auto-expiry, since guestbook entries are records of the site's history.
     </p>
     <p>
       pending entries stay until i approve or delete them. rejected messages are deleted immediately. rejected
@@ -80,8 +73,7 @@
     <p>
       <strong>cloudflare</strong> sits in front of the origin as CDN, DNS, and reverse proxy. your request may
       route through servers outside your country. see
-      <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener"
-        data-umami-event="outbound-link" data-umami-event-target="cloudflare-privacy-policy">their privacy policy</a>.
+      <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">their privacy policy</a>.
     </p>
     <p>
       <strong>crowdsec</strong> runs alongside the server for intrusion prevention. self-hosted, so the data
@@ -93,8 +85,7 @@
       aren't https are never shown.
     </p>
     <p>
-      analytics, reactions, guestbook, comments and webmentions all run on hardware i own. that data doesn't
-      leave my infrastructure.
+      reactions, guestbook, comments and webmentions all run on hardware i own. that data doesn't leave my infrastructure.
     </p>
   </div>
 </section>
@@ -137,9 +128,8 @@
     <span class="terminal_command"><span class="terminal_prompt">$</span> whoami</span>
     <span class="terminal_output">chezter - the person who runs this site</span>
     <span class="terminal_command"><span class="terminal_prompt">$</span> requests --scope</span>
-    <span class="terminal_output">analytics data · reaction hashes · guestbook and comment submissions (name / website
-      /
-      message) · webmentions</span>
+    <span class="terminal_output">reaction hashes · guestbook and comment submissions (name / website / message) ·
+      webmentions</span>
     <span class="terminal_command"><span class="terminal_prompt">$</span> contact --send</span>
     <span class="terminal_output">
       email me at <code>records [at] cheztervargas [dot] com</code> and i'll

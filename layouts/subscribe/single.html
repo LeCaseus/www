@@ -32,8 +32,7 @@
     {{ range $feeds }}
     {{ $output := .page.OutputFormats.Get .format }}
     <span class="terminal_output"><span class="ls_details">lrwxrwxrwx. 1 lecaseus {{ len $output.RelPermalink
-        }} {{ .page.Lastmod.Format "Jan _2 15:04" }}</span> <a class="ls_link" href="{{ $output.Permalink }}"
-        data-umami-event="feed-click" data-umami-event-feed="{{ .id }}">{{ .name }}.{{ .format }}</a> <span
+        }} {{ .page.Lastmod.Format "Jan _2 15:04" }}</span> <a class="ls_link" href="{{ $output.Permalink }}">{{ .name }}.{{ .format }}</a> <span
         class="ls_target">-&gt; {{ $output.RelPermalink }}</span></span>
     {{ end }}
   </div>
@@ -47,8 +46,7 @@
       <h2 class="command_heading">cat ./README.md</h2>
       <p>A feed is a plain file that lists what I've published, newest first. A feed reader checks it for you and shows
         anything new, so nothing needs to remind you that I exist.</p>
-      <p>If you only want one, take the <a href="https://indieweb.org/firehose" target="_blank" rel="noopener"
-          data-umami-event="outbound-link" data-umami-event-target="indieweb-firehose">firehose</a>. It carries blog
+      <p>If you only want one, take the <a href="https://indieweb.org/firehose" target="_blank" rel="noopener">firehose</a>. It carries blog
         posts, notes and photos together, which is everything I publish. The blog, notes and photos feeds each hold
         only their own kind. Each entry comes with its full text and images, so your reader shouldn't need to send you
         here to finish reading.</p>
