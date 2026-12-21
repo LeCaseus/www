@@ -1774,8 +1774,16 @@ body[data-shell="dashboard"] {
   --tag_hue: 8;
 }
 
+[data-tag="linger"] {
+  --tag_hue: 10;
+}
+
 [data-tag="anime"] {
   --tag_hue: 12;
+}
+
+[data-tag="fandom"] {
+  --tag_hue: 14;
 }
 
 [data-tag="heartbreak"] {
@@ -1784,6 +1792,10 @@ body[data-shell="dashboard"] {
 
 [data-tag="cinema"] {
   --tag_hue: 20;
+}
+
+[data-tag="entertainment"] {
+  --tag_hue: 22;
 }
 
 [data-tag="closure"] {
@@ -1852,6 +1864,10 @@ body[data-shell="dashboard"] {
 
 [data-tag="nostalgia"] {
   --tag_hue: 88;
+}
+
+[data-tag="creativity"] {
+  --tag_hue: 92;
 }
 
 [data-tag="dating"] {
@@ -1951,6 +1967,10 @@ body[data-shell="dashboard"] {
   --tag_hue: 218;
 }
 
+[data-tag="organise"] {
+  --tag_hue: 220;
+}
+
 [data-tag="hardware"] {
   --tag_hue: 222;
 }
@@ -1988,6 +2008,10 @@ body[data-shell="dashboard"] {
   --tag_hue: 270;
 }
 
+[data-tag="theory"] {
+  --tag_hue: 272;
+}
+
 [data-tag="philosophy"] {
   --tag_hue: 274;
 }
@@ -1998,6 +2022,10 @@ body[data-shell="dashboard"] {
 
 [data-tag="free will"] {
   --tag_hue: 282;
+}
+
+[data-tag="coincidence"] {
+  --tag_hue: 284;
 }
 
 [data-tag="ai"] {
