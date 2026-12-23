@@ -4,9 +4,9 @@ Thumbs.db
 *.swo
 public/
 .hugo_build.lock
-content/posts/
+content/blog/
 content/notes/
 content/photos/
-static/assets/media/
+static/media/
 resources/
 archive/

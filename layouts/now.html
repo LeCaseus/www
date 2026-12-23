@@ -1,0 +1,137 @@
+{{ define "main" }}
+
+<section class="hero_intro" id="top" data-screen-label="08 Now">
+  {{ $updated := (os.Stat "layouts/now.html").ModTime }}
+  <div class="hero_eyebrow">0x0008 · <span>ELECTRODES CONNECTED</span> · LEAD II · UPDATED <time
+      data-iso='{{ $updated.Format "2006-01-02T15:04:05Z07:00" }}'>{{ $updated.Format "2 Jan 2006, 15:04" }}</time>
+  </div>
+  <h1>CURRENT<br /><span class="hero_title_accent">VITALS<span class="hero_title_cursor">_</span></span></h1>
+  <div class="intro_box links_underline">
+    <div class="panel_label">// RECORD LOG</div>
+    <p>
+      Most websites have an "about" page that tells you who the person is and where they come from, and a "contact" page
+      that tells you how to reach them. Personal sites like mine often add a "now" page too, which says what the person
+      is focused on at this point in their life. You can check people's pages <a href="https://nownownow.com/">here</a>.
+    </p>
+  </div>
+</section>
+
+<section id="vitals">
+  <div class="channel_label"><span class="channel_label_marker"></span><span>CH-08.1</span><strong>VITALS</strong><span
+      class="channel_label_note">// me, by the numbers</span></div>
+  <div class="vital_chip_row">
+    <div class="vital_chip vital_chip_yellow">
+      <div class="vital_chip_label"><i aria-hidden="true"></i>LEISURE</div>
+      <div class="vital_chip_value">reading blogs</div>
+    </div>
+    <div class="vital_chip vital_chip_violet">
+      <div class="vital_chip_label"><i aria-hidden="true"></i>ON CALL</div>
+      <div class="vital_chip_value">just me</div>
+    </div>
+    <div class="vital_chip vital_chip_cyan">
+      <div class="vital_chip_label"><i aria-hidden="true"></i>LAST SEEN</div>
+      <div class="vital_chip_value">New Zealand</div>
+    </div>
+    <div class="vital_chip">
+      <div class="vital_chip_label"><i aria-hidden="true"></i>BLOGS</div>
+      <div class="vital_chip_value">41 ENTRIES</div>
+    </div>
+  </div>
+</section>
+
+<section id="at-a-glance">
+  <div class="channel_label"><span class="channel_label_marker"></span><span>CH-08.2</span><strong>LIVE
+      TRANSMISSION</strong><span class="channel_label_note">// the short list</span></div>
+  <div class="terminal terminal_flush" role="region" aria-label="At the moment">
+    <span class="terminal_command"><span class="terminal_prompt">$</span> cat ./currently.sh</span>
+    <dl class="info_table">
+      <div class="info_table_row">
+        <dt class="info_table_label">working on</dt>
+        <dd class="info_table_value">refactoring my backend for performance</dd>
+      </div>
+      <div class="info_table_row">
+        <dt class="info_table_label">finding</dt>
+        <dd class="info_table_value">motivation to go to the gym</dd>
+      </div>
+      <div class="info_table_row">
+        <dt class="info_table_label">guarding</dt>
+        <dd class="info_table_value">my front porch from abusive bots and llm scrapers</dd>
+      </div>
+      <div class="info_table_row">
+        <dt class="info_table_label">now playing</dt>
+        <dd class="info_table_value"><em>Cities: Skylines</em></dd>
+      </div>
+      <div class="info_table_row">
+        <dt class="info_table_label">now listening</dt>
+        <dd class="info_table_value"><em>Andalucia</em> by IV of Spades</dd>
+      </div>
+      <div class="info_table_row">
+        <dt class="info_table_label">writing</dt>
+        <dd class="info_table_value">my next masterpiece</dd>
+      </div>
+    </dl>
+  </div>
+</section>
+
+<section class="module_grid" id="homelab-and-after-hours">
+  <div class="channel_label"><span class="channel_label_marker"></span><span>CH-08.3</span><strong>THE LONG
+      SUMMARY</strong><span class="channel_label_note">// the server, then everything else</span></div>
+  <div class="module_two_thirds" id="homelab">
+    <div class="prose prose_page links_solid">
+      <h2 class="command_heading">uptime</h2>
+      <p>Lately, I would find my mornings to be filled with intriguing mysteries as early as I would wake up at 4:00 AM.
+        Often wondering why my music server refuses to play my morning playlist, or why my RSS feeder hadn't updated
+        since last night, it turns out that my homelab had decided to go to sleep while I was, in fact, doing just the
+        same.</p>
+      <p>Having recently left behind the algorithmic noise and performative theatrics of mainstream social media meant
+        that I am now trading my convenience for data and content ownership--which means being the only person on call
+        when an automated system update suddenly breaks a config file, shutting down the whole network!</p>
+      <h2 class="command_heading">cscli decisions list</h2>
+      <p>Most of my afternoons would be spent here inside the heart of my personal site where I would be acting a
+        digital bouncer as I try to refactor my backend for performance. Right now, a puzzling predicament revolves
+        around keeping aggressive LLM scrapers off my front porch without accidentally locking out the good neighbors,
+        such as incoming webmentions and RSS feeders.</p>
+      <h2 class="command_heading">diff -u option-one option-two</h2>
+      <p>On the whiteboard in my head, I’m weighing two futures for how I read and publish my content: either (one)
+        wiring up the Microsub and Micropub specs directly into <em>Lorekeeper</em> on top of my existing hand-made
+        webmention receiver, or (two) keeping the core small by bolting on Aperture and Monocle. Yet somewhere in the
+        background, my Miniflux service is waiting to see if it finally gets to rest.</p>
+    </div>
+  </div>
+  <div class="module_third" id="after-hours">
+    <div class="prose prose_page links_solid">
+      {{ partial "status-box.html" . }}
+      <h2 class="command_heading">ls ./games</h2>
+      <ul class="ls_entries">
+        <li>'Cities: Skylines'/</li>
+        <li>'GTA IV'/</li>
+        <li>'Guild Wars 2'/</li>
+        <li>Minecraft/</li>
+        <li>SOMA/</li>
+      </ul>
+      <h2 class="command_heading">ls ./music_albums</h2>
+      <ul class="ls_entries">
+        <li>'80s Japanese city pop'/</li>
+        <li>Andalucia/</li>
+        <li>'Breach: Digital Remains'/</li>
+        <li>'Pinoy city pop'/</li>
+        <li>Synthetica/</li>
+        <li>'The New Abnormal'/</li>
+        <li>'Tourist History'/</li>
+      </ul>
+      <h2 class="command_heading">cat ./drafts/README.md</h2>
+      <p>I don't have all of it figured out yet, just a stack of creative non-fiction drafts, a humming home
+        server, and the slow, satisfying work of building a digital home that truly belongs to me.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-hidden="true">
+  <div class="command_heading">end transmission.<span class="terminal_cursor"></span></div>
+</section>
+
+{{ end }}
+
+{{ define "scripts" }}
+<script type="module" src="/js/now.js"></script>
+{{ end }}

@@ -1,0 +1,381 @@
+/* ---------- post ---------- */
+
+.post_grid {
+  display: grid;
+  grid-template-columns: 672px 64px;
+  column-gap: 24px;
+}
+
+.post_header {
+  grid-column: 1;
+  grid-row: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 40px;
+}
+
+.post_meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 18px;
+  font-size: var(--text_sm);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--mute);
+}
+
+.post_meta_tag {
+  white-space: nowrap;
+  color: var(--tag_colour, var(--signal));
+}
+
+.post_meta .dot {
+  align-self: center;
+}
+
+.post_title {
+  margin: 0;
+  font-family: var(--pixel_display);
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.5;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.post_lede {
+  margin: 0;
+  font-size: var(--text_md);
+  line-height: 1.2;
+  text-align: center;
+  color: var(--cyan);
+}
+
+.prose_post {
+  grid-column: 1;
+  grid-row: 2;
+  margin-top: 40px;
+  font-size: var(--text_md);
+  line-height: 1.6;
+  text-align: left;
+}
+
+.prose_post p {
+  margin: 0 0 1.1em;
+  text-align: justify;
+  hyphens: auto;
+}
+
+.prose_post > p:first-of-type::first-letter {
+  float: left;
+  padding: 12px 8px 0 0;
+  font-family: var(--pixel_display);
+  font-size: 52px;
+  line-height: 0.85;
+  color: var(--signal);
+}
+
+.prose_post h2 {
+  margin: 1.6em 0 0.6em;
+  font-size: var(--text_lg);
+  font-weight: 700;
+  line-height: 1.6;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.prose_post h2::before {
+  content: "§ ";
+  color: var(--signal);
+}
+
+.prose_post strong,
+.prose_post b {
+  font-weight: 400;
+  font-synthesis: none;
+  color: var(--signal);
+  text-shadow: 1px 0 currentColor;
+}
+
+.prose_post code {
+  font-size: 0.86em;
+}
+
+.prose_post pre {
+  margin: 1.2em 0;
+  padding: 16px 18px;
+  border-radius: 4px;
+}
+
+.prose_post blockquote {
+  margin: 1.4em 0;
+  padding: 4px 0 4px 22px;
+  border-left: var(--border);
+  font-size: 0.85em;
+  font-style: italic;
+  color: var(--mute);
+}
+
+.prose_post hr {
+  height: 2px;
+  margin: 2.2em 0;
+  border: 0;
+  background: var(--rule);
+}
+
+.prose_post hr::after {
+  content: "❦";
+  display: block;
+  width: 28px;
+  margin: -10px auto 0;
+  background: var(--paper_2);
+  text-align: center;
+  color: var(--mute_2);
+}
+
+.prose_post .footnotes {
+  font-size: 0.85em;
+  color: var(--mute);
+}
+
+.prose_post .footnotes p {
+  margin: 0 0 0.5em;
+  text-align: left;
+}
+
+.prose_post sup a,
+.prose_post .footnote-backref {
+  background-image: none;
+  color: var(--signal);
+}
+
+.prose_post img {
+  max-width: 100%;
+  height: auto;
+  border: var(--border_soft);
+  border-radius: 3px;
+}
+
+.post_figure {
+  margin: 1.6em 0;
+}
+
+.post_figure img {
+  display: block;
+  margin: 0 auto;
+}
+
+.post_figure figcaption {
+  margin-top: 8px;
+  font-size: var(--text_sm);
+  letter-spacing: 0.04em;
+  text-align: center;
+  color: var(--mute);
+}
+
+/* ---------- post reaction heart ---------- */
+
+.post_heart {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  position: sticky;
+  top: 140px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  align-self: start;
+  gap: 4px;
+  height: max-content;
+}
+
+.post_heart_label,
+.post_heart_count {
+  font-size: var(--text_xs);
+  letter-spacing: 0.04em;
+  color: var(--mute);
+}
+
+.post_heart_label {
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.post_heart:has(.heart_checkbox:checked) .post_heart_label {
+  visibility: hidden;
+}
+
+.heart_button {
+  --heart_color: var(--signal);
+  position: relative;
+  width: 64px;
+  height: 64px;
+}
+
+.heart_checkbox {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.heart_sprite {
+  width: 100%;
+  height: 100%;
+  background-image: url(/heart_reaction/heart_idle_green.png);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
+}
+
+.heart_checkbox:checked ~ .heart_sprite {
+  background-image: url(/heart_reaction/sprite_sheet_green.png);
+  background-size: 256px 64px;
+  animation: heartbeat_frames 900ms steps(4) infinite;
+}
+
+.heart_celebrate {
+  position: absolute;
+  inset: 0;
+  display: none;
+  width: 100%;
+  height: 100%;
+  fill: var(--heart_color);
+  stroke: var(--heart_color);
+  stroke-width: 2px;
+  animation: celebrate_burst 0.5s forwards;
+}
+
+.heart_checkbox:checked ~ .heart_celebrate {
+  display: block;
+}
+
+@keyframes heartbeat_frames {
+  from {
+    background-position-x: 0;
+  }
+
+  to {
+    background-position-x: -256px;
+  }
+}
+
+@keyframes celebrate_burst {
+  0% {
+    transform: scale(0);
+  }
+
+  50% {
+    opacity: 1;
+    filter: brightness(1.5);
+  }
+
+  100% {
+    transform: scale(1.4);
+    opacity: 0;
+  }
+}
+
+/* ---------- photos ---------- */
+
+.profile_picture {
+  float: left;
+  width: 72px;
+  height: 72px;
+  margin: 0 16px 8px 0;
+  border: var(--border);
+  object-fit: cover;
+}
+
+.intro_box:has(.profile_picture) {
+  display: flow-root;
+}
+
+.photo_grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-items: start;
+  gap: 4px;
+}
+
+.photo_column {
+  display: grid;
+  gap: 4px;
+}
+
+.photo_tile {
+  display: block;
+  overflow: hidden;
+  border: var(--border_soft);
+  border-radius: 12px;
+  position: relative;
+}
+
+.photo_tile img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 25%;
+}
+
+.photo_tile_count {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  padding: 1px 6px;
+  border: var(--border_soft);
+  background: var(--paper_2);
+  font-size: var(--text_xs);
+}
+
+.photo_viewer {
+  width: min(32em, 32em * var(--photo_ratio, 1));
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+.photo_carousel {
+  display: flex;
+  overflow-x: auto;
+  border: var(--border);
+  scroll-snap-type: x mandatory;
+}
+
+.photo_slide {
+  flex: 0 0 100%;
+  width: 100%;
+  aspect-ratio: var(--photo_ratio, 1);
+  object-fit: contain;
+  background: var(--paper_2);
+  scroll-snap-align: start;
+}
+
+.photo_title {
+  margin: 16px 0 4px;
+  font-size: var(--text_lg);
+  font-weight: 500;
+}
+
+.photo_date {
+  display: block;
+  margin-bottom: 12px;
+  font-size: var(--text_xs);
+  color: var(--mute);
+}
+
+.photo_controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 12px;
+  font-size: var(--text_sm);
+  color: var(--mute);
+}
+

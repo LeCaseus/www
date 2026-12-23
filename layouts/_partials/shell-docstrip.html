@@ -1,0 +1,32 @@
+<input type="checkbox" id="docstrip-toggle" class="accordion_toggle" />
+<label for="docstrip-toggle" class="panel_label accordion_summary doc_strip_summary">
+  // SUBJECT RECORD
+</label>
+<div class="doc_strip accordion_content">
+  <div class="doc_strip_field">
+    <span class="doc_strip_field_label">SUBJECT</span>
+    <span class="doc_strip_field_value doc_strip_field_value_highlight">C-353 · CHEZTER VARGAS</span>
+  </div>
+  <div class="doc_strip_field">
+    <span class="doc_strip_field_label">CLASSIFICATION</span>
+    <span class="doc_strip_field_value">{{ if .Params.classification }}{{ .Params.classification }}{{ else if eq
+      .Section "blog" }}BLOG ENTRY{{ else }}PUBLIC RECORD{{ end }}</span>
+  </div>
+  <div class="doc_strip_field">
+    <span class="doc_strip_field_label">DOCUMENT ID</span>
+    <span class="doc_strip_field_value">{{ if .Params.docid }}{{ .Params.docid }}{{ else if not .Date.IsZero }}{{
+      .Date.Format "2006-01-02" }}{{ end }}</span>
+  </div>
+  <div class="doc_strip_field">
+    <span class="doc_strip_field_label">VITALS</span>
+    <span class="doc_strip_field_value">STABLE</span>
+  </div>
+  <div class="doc_strip_field">
+    <span class="doc_strip_field_label">DEFAULT STATE</span>
+    <span class="doc_strip_field_value">INDIVIDUALLY IDLE</span>
+  </div>
+  <div class="doc_strip_field">
+    <span class="doc_strip_field_label">ORIGIN</span>
+    <span class="doc_strip_field_value">3RR0R: YF29k9A8L9Q= © 2026</span>
+  </div>
+</div>

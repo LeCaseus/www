@@ -1,0 +1,103 @@
+@font-face {
+  font-family: "Fira Code";
+  src: url("/fonts/FiraCode-Regular.ttf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Fira Code";
+  src: url("/fonts/FiraCode-Medium.ttf") format("opentype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Fira Code";
+  src: url("/fonts/FiraCode-Bold.ttf") format("opentype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Press Start 2P";
+  src: url("/fonts/PressStart2P-Regular.ttf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ---------- tokens ---------- */
+
+:root {
+  --ink: #0c0d0c;
+  --paper: #f3eee4;
+  --paper_2: #ebe5d7;
+  --rule: rgba(12, 13, 12, 0.14);
+  --mute: rgba(12, 13, 12, 0.55);
+  --mute_2: rgba(12, 13, 12, 0.38);
+  --signal: #00873f;
+  --signal_soft: rgba(0, 135, 63, 0.16);
+  --warn: rgb(198, 109, 0);
+  --cyan: rgb(0, 122, 153);
+  --violet: rgb(124, 77, 196);
+  --yellow: rgb(201, 156, 0);
+  --red: rgb(190, 40, 40);
+  --grid: rgba(12, 13, 12, 0.05);
+  --scanline: rgba(12, 13, 12, 0.05);
+  --glow_text: none;
+  --glow_box: none;
+  --tag_s: 80%;
+  --tag_l: 36%;
+
+  --mono: "Fira Code", ui-monospace, "JetBrains Mono", Menlo, monospace;
+  --pixel_display: "Press Start 2P", var(--mono);
+
+  --text_xs: 11px;
+  --text_sm: 13px;
+  --text_md: 15px;
+  --text_lg: 18px;
+
+  --border: 1px solid var(--signal);
+  --border_soft: 2px solid var(--rule);
+  --border_dotted: 2px dotted var(--rule);
+  --border_dotted_mute: 2px dotted var(--mute_2);
+  --border_dotted_signal: 2px dotted var(--signal);
+  --content_width: 48rem;
+}
+
+[data-theme="dark"] {
+  --ink: #f0ece3;
+  --paper: #0b0c0c;
+  --paper_2: #131413;
+  --rule: rgba(240, 236, 227, 0.16);
+  --mute: rgba(240, 236, 227, 0.6);
+  --mute_2: rgba(240, 236, 227, 0.4);
+  --signal: #00e875;
+  --signal_soft: rgba(0, 232, 117, 0.32);
+  --warn: rgb(255, 179, 48);
+  --cyan: rgb(86, 204, 242);
+  --violet: rgb(177, 140, 255);
+  --yellow: rgb(255, 224, 51);
+  --red: rgb(255, 107, 107);
+  --grid: rgba(240, 236, 227, 0.06);
+  --scanline: rgba(240, 236, 227, 0.06);
+  --glow_text:
+    0 0 2px currentColor,
+    0 0 8px color-mix(in srgb, currentColor 75%, transparent),
+    0 0 18px color-mix(in srgb, currentColor 55%, transparent),
+    0 0 32px color-mix(in srgb, currentColor 25%, transparent);
+  --glow_box: 0 0 6px var(--signal_soft), inset 0 0 6px var(--signal_soft);
+  --tag_s: 85%;
+  --tag_l: 68%;
+  --border: 1px dotted var(--signal);
+}
+
+[data-tag] {
+  --tag_hue: 140;
+  --tag_colour: hsl(var(--tag_hue) var(--tag_s) var(--tag_l));
+}
+

@@ -1,0 +1,66 @@
+<label class="blog_nav_backdrop" for="blog-nav-check" aria-hidden="true"></label>
+<aside class="side_panel side_panel_blog{{ if ne .Section "blog" }} side_panel_drawer{{ end }}" aria-label="Readings navigation">
+  {{ $posts := (where .Site.RegularPages "Section" "blog").ByDate.Reverse }}
+  {{ $allTags := slice }}
+  {{- range $posts }}{{ range .Params.tags }}{{ $allTags = $allTags | append . }}{{ end }}{{ end -}}
+  {{ $uniqueTags := $allTags | uniq | sort }}
+  {{ $years := slice }}
+  {{- range $posts }}{{ $years = $years | append .Date.Year }}{{ end -}}
+  {{ $uniqueYears := $years | uniq }}
+
+  <input type="checkbox" id="speccol-blog-toggle" class="accordion_toggle" />
+  <div class="blog_nav_section">
+    <label for="speccol-blog-toggle" class="panel_label accordion_summary">
+      // SEARCH &amp; FILTERS
+    </label>
+    <div class="accordion_content">
+      <input type="text" class="field field_compact" data-blog-search placeholder='grep -i "..."' autocomplete="off" />
+      <div class="tag_dropdown tag_dropdown_stack">
+        <input type="checkbox" id="blog-tags-toggle" class="tag_dropdown_toggle" />
+        <label for="blog-tags-toggle" class="tag_dropdown_summary">
+          <span>TAGS <span data-blog-tag-active-count hidden></span></span>
+          <span class="tag_dropdown_arrow" aria-hidden="true">▾</span>
+        </label>
+        <div class="tag_list" data-blog-tag-list>
+          {{ range $uniqueTags }}
+          <button type="button" class="tag_chip tag_chip_row" data-tag="{{ . }}">
+            <span class="tag_chip_label">{{ . }}</span>
+            <span class="tag_chip_count">{{ len (where $posts "Params.tags" "intersect" (slice .)) }}</span>
+          </button>
+          {{ end }}
+        </div>
+      </div>
+      <button type="button" class="action_button action_button_block" data-blog-clear-filters
+        hidden>
+        clear filters ×
+      </button>
+    </div>
+  </div>
+
+  <div class="blog_nav_section">
+    <div class="panel_label">// ENTRIES</div>
+    <div data-blog-post-groups>
+      {{ range $index, $year := $uniqueYears }}
+      {{ $year_posts := where $posts "Date.Year" $year }}
+      <div class="blog_year_group" data-blog-year-group>
+        <input type="checkbox" id="year-{{ $year }}-toggle" class="blog_year_toggle" {{ if eq $index 0 }}checked{{ end
+          }} />
+        <label class="blog_year_label" for="year-{{ $year }}-toggle">
+          <span>ADMISSION RECORD · {{ $year }}</span><span class="blog_year_count">{{ len $year_posts }}</span>
+        </label>
+        <ul class="blog_post_list" data-blog-post-list>
+          {{ range $year_posts }}
+          <li data-tags='{{ delimit (.Params.tags | default slice) "||" }}' data-title="{{ .Title }}">
+            <a class="blog_post_item{{ if eq $.RelPermalink .RelPermalink }} is_active{{ end }}"
+              href="{{ .RelPermalink }}">
+              <span class="blog_post_item_title">{{ .Title }}</span>
+              <span class="blog_post_item_date">{{ .Date.Format "2006-01-02" }}</span>
+            </a>
+          </li>
+          {{ end }}
+        </ul>
+      </div>
+      {{ end }}
+    </div>
+  </div>
+</aside>

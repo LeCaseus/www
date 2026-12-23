@@ -7,7 +7,7 @@ disableKinds = ["taxonomy", "term"]
 [params]
   author = 'Chezter Vargas'
   contactEmail = 'records [at] cheztervargas [dot] com'
-  mainSections = ["posts", "notes", "photos"]
+  mainSections = ["blog", "notes", "photos"]
 
 [params.note_kinds.like]
   label = "liked"
@@ -23,14 +23,7 @@ disableKinds = ["taxonomy", "term"]
   label = "quoting"
   class = "u-repost-of"
   emoji = "💬"
-  
-[permalinks.page]
-  posts = "/blog/:slug/"
-  notes = "/notes/:slug"
 
-[permalinks.section]
-  posts = "/blog/"
-  
 [outputFormats.RSS]
   baseName = "feed"
   mediaType = "application/rss+xml"

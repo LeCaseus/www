@@ -1,0 +1,233 @@
+/* ---------- message forms and lists (guestbook, comments) ---------- */
+
+.message_form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  width: 60ch;
+  margin-top: 20px;
+}
+
+.message_form_row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.message_form_row label {
+  font-size: var(--text_xs);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--mute);
+}
+
+.message_form_optional {
+  font-size: var(--text_xs);
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--mute_2);
+}
+
+.message_form_char_count {
+  align-self: flex-end;
+  font-size: var(--text_xs);
+  color: var(--mute_2);
+}
+
+.message_form_char_count_warning {
+  color: var(--warn);
+}
+
+.message_form_actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.message_form_actions button {
+  appearance: none;
+  padding: 10px 18px;
+  border: var(--border);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: var(--text_xs);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    color 0.15s;
+}
+
+.message_form_actions button:hover:not(:disabled) {
+  background: var(--signal);
+  color: var(--paper);
+}
+
+.message_form_actions button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.message_form_status {
+  font-size: var(--text_xs);
+  color: var(--mute);
+}
+
+.message_form_status_ok {
+  color: var(--signal);
+}
+
+.message_form_status_error {
+  color: var(--warn);
+}
+
+.message_list_header {
+  margin: 20px 0 14px;
+  font-size: var(--text_xs);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--mute);
+}
+
+.message_list_header span {
+  color: var(--ink);
+}
+
+.message_list {
+  margin: 0 0 40px;
+  padding: 0;
+  list-style: none;
+}
+
+.message_list li:last-child {
+  border-bottom: var(--border_dotted);
+}
+
+.message_entry {
+  padding: 18px 4px;
+  border-top: var(--border_dotted);
+}
+
+.message_entry_header {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 8px;
+  font-size: var(--text_xs);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.message_entry_name {
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.message_entry_name a,
+.message_entry_website a {
+  border-bottom: var(--border_dotted_signal);
+}
+
+.message_entry_website {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--signal);
+}
+
+.message_entry_date {
+  margin-left: auto;
+  color: var(--mute_2);
+}
+
+.message_entry_text {
+  margin: 0;
+  font-size: var(--text_sm);
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.message_entry_reply {
+  margin-top: 12px;
+  padding: 4px 0 4px 16px;
+  border-left: var(--border);
+}
+
+.message_entry_reply_label {
+  display: block;
+  margin-bottom: 4px;
+  font-size: var(--text_xs);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--signal);
+}
+
+.message_entry_reply p {
+  margin: 0;
+  font-size: var(--text_sm);
+  line-height: 1.5;
+  color: var(--mute);
+}
+
+.message_entry_time {
+  color: var(--mute_2);
+}
+
+.message_entry_avatar {
+  width: 20px;
+  height: 20px;
+  margin-right: 6px;
+  border: var(--border_soft);
+  vertical-align: middle;
+  object-fit: cover;
+}
+
+.message_form_trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.scroll_dock {
+  position: sticky;
+  bottom: 16px;
+  z-index: 30;
+  height: 0;
+}
+
+.scroll_dock .action_button {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  background: var(--paper_2);
+}
+
+#discussion .message_list {
+  margin: 0;
+}
+
+#discussion .message_entry {
+  padding: 14px 18px;
+  border-top: 0;
+  border-bottom: 0;
+}
+
+#discussion .empty_message {
+  padding-inline: 18px;
+}
+
+#discussion .message_form {
+  margin: 0;
+  padding: 18px;
+}
+
+#discussion .prose_page {
+  margin-top: 16px;
+}
+

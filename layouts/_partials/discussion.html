@@ -1,0 +1,57 @@
+<section id="discussion" data-discussion data-target-url="{{ .targetUrl }}"{{ with .messagePage }} data-page="{{ . }}"{{ end }}>
+  <div class="log_box">
+    <div class="log_bar">
+      <div class="log_bar_stream"><strong>COMMUNICATION LOG</strong> <span class="log_bar_status">live</span></div>
+      <div>entries=<span data-discussion-entry-count>—</span></div>
+    </div>
+    <ul class="message_list" data-discussion-list>
+      <li class="empty_message">loading log…</li>
+    </ul>
+    {{ if .messagePage }}
+    <form class="message_form" data-discussion-form novalidate>
+      <div class="message_form_row">
+        <label for="comment-name">name <span class="message_form_optional">optional</span></label>
+        <input class="field" type="text" id="comment-name" name="name" maxlength="80" autocomplete="name" />
+      </div>
+      <div class="message_form_row">
+        <label for="comment-website">website <span class="message_form_optional">optional</span></label>
+        <input class="field" type="url" id="comment-website" name="website" maxlength="200" placeholder="https://"
+          autocomplete="url" />
+      </div>
+      <div class="message_form_row">
+        <label for="comment-message">comment</label>
+        <textarea class="field" id="comment-message" name="message" maxlength="1000" rows="4" required></textarea>
+        <div class="message_form_char_count"><span>0</span> / 1000</div>
+      </div>
+      <div class="message_form_trap" aria-hidden="true">
+        <label for="comment-fax">fax</label>
+        <input type="text" id="comment-fax" name="fax" tabindex="-1" autocomplete="off" />
+      </div>
+      <div class="message_form_actions">
+        <button type="submit">post comment</button>
+        <span class="message_form_status" role="status" aria-live="polite"></span>
+      </div>
+    </form>
+    {{ end }}
+  </div>
+  <div class="prose prose_page links_solid">
+    {{ if .messagePage }}
+    <p>
+      thoughts on this? drop a comment above, or email me at
+      <code>{{ site.Params.contactEmail }}</code>
+      if you'd rather keep it private.
+    </p>
+    {{ else }}
+    <p>
+      this page accepts <a href="https://indieweb.org/Webmention" target="_blank" rel="noopener">webmentions</a>, so a like, repost or
+      reply from your own site will show up in the log above.
+    </p>
+    {{ end }}
+  </div>
+</section>
+{{ if .messagePage }}
+<div class="scroll_dock" data-jump-dock hidden>
+  <button type="button" class="action_button" data-jump-form>jump to form ↓</button>
+</div>
+{{ end }}
+<script type="module" src="/js/discussion.js"></script>

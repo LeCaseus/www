@@ -1,0 +1,42 @@
+{{ define "main" }}
+
+<section class="page_section" id="entry">
+  <div class="channel_label"><span class="channel_label_marker"></span><span>CH-04.2</span><strong>THREAD</strong></div>
+  <article class="h-entry note_card" data-kind='{{ .Params.entry_kind | default "note" }}'>
+    <div class="note_card_header">
+      {{ partial "note-author.html" . }}
+      <span class="note_card_meta">
+        {{ $lvl := cond (not .Params.source_url) .Params.lvl (partial "note-kind-key.html" .) }}
+        <span class="level_badge" data-lvl="{{ $lvl }}">{{ $lvl }}</span>
+        <span class="note_card_meta_separator" aria-hidden="true">·</span>
+        <time class="dt-published note_card_time" datetime='{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}'
+          data-iso='{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}'
+          title='{{ .Date.Format "2 January 2006, 15:04" }}'>{{ .Date.Format "2 January 2006, 15:04" }}</time>
+      </span>
+    </div>
+    <div class="e-content prose prose_note links_dotted">
+      {{ .Content }}
+    </div>
+    {{ partial "note-kind.html" . }}
+    {{ with .Params.tags }}
+    <div class="tag_row">{{ range . }}<span class="p-category" data-tag="{{ . }}">{{ . }}</span>{{ end }}</div>
+    {{ end }}
+  </article>
+  <div class="link_row links_quiet">
+    <a class="u-url u-uid" href="{{ .Permalink }}">{{ .Permalink }}</a>
+    <span class="dot" aria-hidden="true"></span>
+    <a href="https://cheztervargas.com/">Chezter Vargas</a>
+    <span class="dot" aria-hidden="true"></span>
+    <a href="/notes">go back</a>
+  </div>
+</section>
+
+{{ end }}
+
+{{ define "discussion" }}
+{{ partial "discussion.html" (dict "messagePage" (printf "notes/%s" .Slug) "targetUrl" .Permalink) }}
+{{ end }}
+
+{{ define "scripts" }}
+<script type="module" src="/js/notes.js"></script>
+{{ end }}

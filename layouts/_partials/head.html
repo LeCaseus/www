@@ -1,0 +1,44 @@
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noai, noimageai">
+<script>
+  (function () {
+    var dark_query = matchMedia('(prefers-color-scheme: dark)');
+    document.documentElement.toggleAttribute('data-minimal', localStorage.getItem('cv.shell') === 'off');
+    var apply_theme = function () {
+      document.documentElement.dataset.theme = dark_query.matches ? 'dark' : 'light';
+    };
+    apply_theme();
+    dark_query.addEventListener('change', apply_theme);
+  })();
+</script>
+<title>{{ .Title }}</title>
+{{ with .Params.description }}
+<meta name="description" content="{{ . }}" />
+{{ end }}
+{{ $parts := slice }}
+{{ range slice "tokens" "base" "components" "shell" "main" "pages" "messages" "notes" "blog" "overrides" }}
+{{ $parts = $parts | append (resources.Get (printf "css/%s.css" .)) }}
+{{ end }}
+{{ with $parts | resources.Concat "css/styles.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ .RelPermalink }}" />
+{{ end }}
+{{ with resources.Get "css/mobile.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ .RelPermalink }}" media="(max-width: 53.25em), (max-height: 600px)" />
+{{ end }}
+<link rel="icon" href="/favicons/16x16.ico" sizes="16x16" type="image/x-icon" />
+<link rel="icon" href="/favicons/32x32.ico" sizes="32x32" type="image/x-icon" />
+<link rel="icon" href="/favicons/48x48.ico" sizes="48x48" type="image/x-icon" />
+<link rel="apple-touch-icon" href="/favicons/180x180.ico" />
+<link rel="icon" href="/favicons/512x512.ico" sizes="512x512" type="image/x-icon" />
+<link rel="webmention" href="https://cheztervargas.com/api/webmention" />
+<link rel="author" href="https://cheztervargas.com/" />
+{{ with site.Home.OutputFormats.Get "rss" }}
+<link rel="{{ .Rel }}" type="{{ .MediaType.Type }}" href="{{ .Permalink }}" title="{{ site.Title }}" />{{ end }}
+{{ if not .IsHome }}{{ range .AlternativeOutputFormats }}
+<link rel="{{ .Rel }}" type="{{ .MediaType.Type }}" href="{{ .Permalink }}" title="{{ $.Title }}" />{{ end }}{{ end }}
+{{ with .Site.GetPage "/photos" }}{{ with .OutputFormats.Get "atom" }}
+<link rel="alternate" type="application/atom+xml" title="Chezter's Photos" href="{{ .Permalink }}" />{{ end }}{{ end }}
+<link rel="authorization_endpoint" href="https://indiekey.id/s/fzmqsamtn79dxs8a/auth">
+<link rel="token_endpoint" href="https://indiekey.id/token">
+<link rel="indieauth-metadata" href="https://indiekey.id/.well-known/oauth-authorization-server/s/fzmqsamtn79dxs8a">

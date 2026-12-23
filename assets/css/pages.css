@@ -1,0 +1,262 @@
+/* ---------- webrings ---------- */
+
+.webring_list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: var(--border_soft);
+}
+
+.webring_row {
+  display: grid;
+  grid-template-columns: 28px 1fr 28px;
+  align-items: center;
+  font-size: var(--text_sm);
+  text-align: center;
+}
+
+.webring_step,
+.webring_name {
+  padding: 4px 0;
+  transition:
+    color 0.15s,
+    background 0.15s;
+}
+
+.webring_step {
+  color: var(--mute);
+}
+
+.webring_step:hover,
+.webring_name:hover {
+  background: var(--signal_soft);
+  color: var(--signal);
+}
+
+/* ---------- terminal ---------- */
+
+.terminal {
+  margin-top: 28px;
+  padding: 16px 20px;
+  border: var(--border);
+  background:
+    linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 100% 22px,
+    var(--paper_2);
+  font-size: var(--text_md);
+  line-height: 1.7;
+}
+
+.terminal_flush {
+  margin-top: 0;
+  font-size: var(--text_md);
+  line-height: 1.65;
+}
+
+.terminal_command,
+.terminal_output {
+  display: block;
+}
+
+.terminal_command {
+  color: var(--mute);
+}
+
+.terminal_output {
+  padding-left: 18px;
+}
+
+.terminal_flush .terminal_command:not(:first-child) {
+  margin-top: 24px;
+}
+
+.terminal_prompt {
+  margin-right: 8px;
+  color: var(--signal);
+}
+
+.terminal a:hover {
+  background: var(--signal);
+  color: var(--paper);
+}
+
+.ls_details,
+.ls_target {
+  color: var(--mute);
+}
+
+.ls_link {
+  color: var(--cyan);
+  font-weight: 700;
+}
+
+.ls_entries {
+  margin: 0;
+  padding: 0 0 0 18px;
+  list-style: none;
+  column-width: 10rem;
+  column-gap: 16px;
+}
+
+.ls_entries li {
+  color: var(--cyan);
+  font-weight: 700;
+}
+
+/* ---------- sitemap menu ---------- */
+
+.menu_list,
+.tag_groups {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.menu_item {
+  display: grid;
+  grid-template-columns: 56px 1fr auto;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 16px;
+  border: var(--border_soft);
+  background: var(--paper_2);
+  transition:
+    border-color 0.15s,
+    background 0.15s;
+}
+
+.menu_item:hover {
+  border-color: var(--signal);
+  background: var(--signal_soft);
+}
+
+.menu_item_index {
+  font-size: var(--text_xs);
+  letter-spacing: 0.04em;
+  color: var(--mute_2);
+}
+
+.menu_item_label {
+  display: block;
+  font-size: var(--text_sm);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.menu_item_description {
+  display: block;
+  margin-top: 4px;
+  font-size: var(--text_sm);
+  line-height: 1.5;
+  color: var(--mute);
+}
+
+.menu_item_arrow {
+  color: var(--mute_2);
+  transition:
+    transform 0.15s,
+    color 0.15s;
+}
+
+.menu_item:hover .menu_item_index,
+.menu_item:hover .menu_item_label,
+.menu_item:hover .menu_item_arrow {
+  color: var(--signal);
+}
+
+.menu_item:hover .menu_item_arrow {
+  transform: translateX(4px);
+}
+
+.tag_group {
+  display: grid;
+  grid-template-columns: 112px 1fr;
+  gap: 16px;
+  padding: 14px 16px;
+  border: var(--border_soft);
+  background: var(--paper_2);
+  font-size: var(--text_sm);
+  line-height: 1.9;
+}
+
+.tag_group_label {
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--category_colour, var(--mute));
+}
+
+.tag_group_item {
+  display: inline-block;
+  margin-right: 14px;
+  color: var(--tag_colour, var(--signal));
+}
+
+.tag_group_count {
+  margin-left: 4px;
+  color: var(--mute_2);
+}
+
+/* ---------- projects ---------- */
+
+.project_block {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 16px;
+  padding: 16px;
+}
+
+.project_viewer_column .model_viewer {
+  height: 250px;
+}
+
+.project_info_column {
+  min-width: 0;
+}
+
+@media (min-width: 53.26em) {
+  .project_info_column {
+    contain: size;
+    overflow-y: auto;
+    padding-right: 8px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--signal) transparent;
+  }
+}
+
+.project_info_column > :first-child {
+  margin-top: 0;
+}
+
+.project_description {
+  margin-top: 14px;
+  font-size: var(--text_sm);
+  line-height: 1.65;
+}
+
+.project_stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.project_note {
+  margin-top: 28px;
+  font-size: var(--text_sm);
+  letter-spacing: 0.04em;
+  color: var(--mute);
+}
+
+/* ---------- embeds ---------- */
+
+.embed_frame {
+  width: 100%;
+  min-height: 520px;
+  border: var(--border);
+  background: var(--paper_2);
+}
+

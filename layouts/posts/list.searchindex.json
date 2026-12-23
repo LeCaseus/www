@@ -1,5 +1,0 @@
-{{- $entries := slice -}}
-{{- range where .Site.RegularPages "Section" "posts" -}}
-{{- $entries = $entries | append (dict "url" .RelPermalink "text" (.Plain | htmlUnescape)) -}}
-{{- end -}}
-{{- $entries | jsonify -}}

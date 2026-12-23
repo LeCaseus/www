@@ -11,13 +11,13 @@
       </p>
     </div>
     <pre class="ascii_portrait ascii_portrait_dark" role="img" aria-label="ASCII portrait of Chezter Vargas">{{
-      os.ReadFile "static/assets/ascii_portrait.txt" }}</pre>
+      (resources.Get "ascii_portrait.txt").Content }}</pre>
     <pre class="ascii_portrait ascii_portrait_light" role="img" aria-label="ASCII portrait of Chezter Vargas">{{
-      os.ReadFile "static/assets/ascii_portrait_inverted.txt" }}</pre>
+      (resources.Get "ascii_portrait_inverted.txt").Content }}</pre>
   </div>
   <div class="intro_box links_underline h-card">
     <div class="panel_label">// RECORD LOG</div>
-    <img class="u-photo" src="/assets/face.jpg" alt="" loading="lazy" decoding="async" hidden />
+    <img class="u-photo" src="/face.jpg" alt="" loading="lazy" decoding="async" hidden />
     <a href="https://cheztervargas.com/" class="p-name u-url" hidden>Chezter Vargas</a>
     <span class="intro_box_lead">Yep, that's me. You're probably wondering how I got <em>into this
         situation</em>...</span>
@@ -86,7 +86,7 @@
     <article class="note_card">
       <div class="note_card_header">
         <span class="note_card_byline">
-          <img class="note_card_avatar" src="/assets/face.jpg" alt="" />
+          <img class="note_card_avatar" src="/face.jpg" alt="" />
           <a class="note_card_author" href="https://cheztervargas.com/">@chezter</a>
         </span>
         <span class="note_card_meta">
@@ -121,8 +121,8 @@
       ENTRIES</strong><span class="channel_label_note">// recent blogs and notes</span></div>
   <div class="log_box">
     <div class="log_entries">
-      {{ range first 12 ((where .Site.RegularPages "Section" "in" (slice "posts" "notes" "photos")).ByDate.Reverse) }}
-      {{ $is_post := eq .Section "posts" }}
+      {{ range first 12 ((where .Site.RegularPages "Section" "in" (slice "blog" "notes" "photos")).ByDate.Reverse) }}
+      {{ $is_post := eq .Section "blog" }}
       {{ $is_photo := eq .Section "photos" }}
       {{ $lvl := cond $is_post "article" (cond $is_photo "image" (cond (not .Params.source_url) .Params.lvl (partial "note-kind-key.html" .))) }}
       {{ $summary := .Params.summary | default (.Description | default "") }}
@@ -147,25 +147,25 @@
   <div class="channel_label"><span class="channel_label_marker"></span><span>CH-01.4</span><strong>88x31
       BUTTONS</strong><span class="channel_label_note">// the wall of buttons</span></div>
   <ul class="button_wall">
-    <li><a href="https://cheztervargas.com/"><img src="/assets/site_button/site_button.gif" alt="My own site button"
+    <li><a href="https://cheztervargas.com/"><img src="/buttons/site_button.gif" alt="My own site button"
           width="88" height="31"></a></li>
-    <li><a href="https://indieweb.org/"><img src="/assets/buttons/88x31_IndieWeb.png" alt="IndieWeb" width="88"
+    <li><a href="https://indieweb.org/"><img src="/buttons/88x31_IndieWeb.png" alt="IndieWeb" width="88"
           height="31"></a></li>
-    <li><a href="https://indieweb.org/Webmention"><img src="/assets/buttons/88x31_Webmention.png" alt="Webmentions"
+    <li><a href="https://indieweb.org/Webmention"><img src="/buttons/88x31_Webmention.png" alt="Webmentions"
           width="88" height="31"></a></li>
-    <li><a href="https://indieweb.org/microformats"><img src="/assets/buttons/88x31_Microformats.png" alt="Microformats"
+    <li><a href="https://indieweb.org/microformats"><img src="/buttons/88x31_Microformats.png" alt="Microformats"
           width="88" height="31"></a></li>
-    <li><a href="https://notbyai.fyi/"><img src="/assets/buttons/Produced-By-Human-Not-By-AI-Badge-white@2x.png"
+    <li><a href="https://notbyai.fyi/"><img src="/buttons/Produced-By-Human-Not-By-AI-Badge-white@2x.png"
           alt="Not by AI" width="88" height="31"></a></li>
-    <li><a href="https://slashpages.net/"><img src="/assets/buttons/slashpages.gif" alt="Slashpages" width="88"
+    <li><a href="https://slashpages.net/"><img src="/buttons/slashpages.gif" alt="Slashpages" width="88"
           height="31"></a></li>
-    <li><a href="https://webwriterscollective.com/"><img src="/assets/buttons/wwc.png" alt="WWC" width="88"
+    <li><a href="https://webwriterscollective.com/"><img src="/buttons/wwc.png" alt="WWC" width="88"
           height="31"></a></li>
     <li><a href="https://validator.w3.org/feed/check.cgi?url=http%3A%2F%2Fcheztervargas.com%2Ffeed.xml"><img
-          src="/assets/buttons/valid-rss-rogers.png" alt="WWC" width="88" height="31"></a></li>
+          src="/buttons/valid-rss-rogers.png" alt="WWC" width="88" height="31"></a></li>
     <li><a href="https://88x31.lol"><img src="https://88x31.lol/counter4.gif" alt="88x31 - Visitor counter" width="88"
           height="31" /></a></li>
-    <li><a href="https://kagi.com/smallweb/"><img src="/assets/buttons/small_web.gif" alt="Kagi Small Web" width="88"
+    <li><a href="https://kagi.com/smallweb/"><img src="/buttons/small_web.gif" alt="Kagi Small Web" width="88"
           height="31" /></a></li>
   </ul>
 </section>
@@ -173,5 +173,5 @@
 {{ end }}
 
 {{ define "scripts" }}
-<script type="module" src="/main.js"></script>
+<script type="module" src="/js/main.js"></script>
 {{ end }}

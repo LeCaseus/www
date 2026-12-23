@@ -1,0 +1,146 @@
+{{ define "main" }}
+
+<section class="hero_intro" id="top" data-screen-label="15 Privacy">
+  <div class="hero_eyebrow">0x0015 · <span>ELECTRODES CONNECTED</span> · LEAD II · EFFECTIVE 2026-12-22 · v1.8</div>
+  <h1>PRIVACY<br /><span class="hero_title_accent">POLICY<span class="hero_title_cursor">_</span></span></h1>
+  <div class="intro_box links_underline">
+    <div class="panel_label">// RECORD LOG</div>
+    <p>
+      The neat thing about having a self-hosted personal website is that I, among other things, have full control over
+      my own data and the traffic that flows with it. Hence, with my utmost respect for your privacy, you should also
+      know what
+      this website can control and gather from the endless flow of traffic.
+    </p>
+  </div>
+</section>
+
+<section class="page_section" id="collected">
+  <div class="channel_label"><span class="channel_label_marker"></span><span>CH-15.1</span><strong>WHAT I KEEP</strong>
+  </div>
+  <div class="prose prose_page links_solid">
+    <p>
+      <strong>reactions (the ♥ on posts).</strong> your IP is hashed with HMAC-SHA-256 on receipt and only the hash is
+      stored and tied to the post slug to stop duplicate reactions. the resulting code is kept, and it cannot be matched
+      back to your address without the secret key — nevertheless it's not stored alongside your name or anything else
+      that identifies you.
+    </p>
+    <p>
+      <strong>guestbook and post comments.</strong> name and website are optional. message is required. name,
+      website and message appear publicly. most go live straight away, and anything that looks like spam, such as a
+      link in the message, waits until i've read it. your IP is hashed the same way as above, to
+      enforce a limit of five submissions per hour across the guestbook and all comments combined. the form also
+      fetches a short-lived signed token so i can tell a person from a script, which isn't stored.
+    </p>
+    <p>
+      <strong>incoming webmentions.</strong> if another page on the web links here and sends a webmention, my
+      server fetches that page to verify the link is real, then stores the source URL, the kind of mention (reply,
+      like, repost, mention), whatever the page publicly marks up about its author (name, profile URL, photo URL), and up to
+      280 characters of its text. likes and reposts appear once the source page checks out, and so do replies and
+      mentions unless they look like spam, which wait for me. IP is hashed, ten per hour limit.
+    </p>
+    <p>
+      <strong>shell preference.</strong> whether the page chrome is switched on or off is stored only in your
+      browser's <code>localStorage</code>, and never sent to me. the light or dark theme isn't stored anywhere, it just
+      follows your device setting.
+    </p>
+    <p>
+      <strong>server and security logs.</strong> cloudflare and crowdsec see your IP and standard request metadata
+      for routing and abuse prevention. their retention is their own business — see their policies.
+    </p>
+    <p>none of this is used for ads, profiling, or automated decisions.</p>
+  </div>
+</section>
+
+<section class="page_section" id="retention">
+  <div class="channel_label"><span class="channel_label_marker"></span><span>CH-15.2</span><strong>HOW LONG</strong></div>
+  <div class="prose prose_page links_solid">
+    <p>
+      everything i store, i keep indefinitely: reaction hashes, approved guestbook entries and comments, and approved
+      webmentions. there's no auto-expiry, since guestbook entries are records of the site's history.
+    </p>
+    <p>
+      pending entries stay until i approve or delete them. rejected messages are deleted immediately. rejected
+      webmentions are kept as rejected so i can spot patterns, until i clear them out by hand.
+    </p>
+  </div>
+</section>
+
+<section class="page_section" id="third-parties">
+  <div class="channel_label"><span class="channel_label_marker"></span><span>CH-15.3</span><strong>THIRD PARTIES</strong>
+  </div>
+  <div class="prose prose_page links_solid">
+    <p>nothing is sold or shared for anyone's commercial purposes. ever.</p>
+    <p>
+      <strong>cloudflare</strong> sits in front of the origin as CDN, DNS, and reverse proxy. your request may
+      route through servers outside your country. see
+      <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">their privacy policy</a>.
+    </p>
+    <p>
+      <strong>crowdsec</strong> runs alongside the server for intrusion prevention. self-hosted, so the data
+      stays on my hardware.
+    </p>
+    <p>
+      <strong>sender photos.</strong> a webmention can carry its author's profile photo. your browser loads it
+      straight from the sender's site, so that site can see your visit. i send no referrer with it, and photos that
+      aren't https are never shown.
+    </p>
+    <p>
+      reactions, guestbook, comments and webmentions all run on hardware i own. that data doesn't leave my infrastructure.
+    </p>
+  </div>
+</section>
+
+<section class="page_section" id="rights">
+  <div class="channel_label"><span class="channel_label_marker"></span><span>CH-15.4</span><strong>YOUR RIGHTS</strong>
+  </div>
+  <div class="prose prose_page links_solid">
+    <p>
+      if GDPR or New Zealand's Privacy Act applies to you, you can ask me to show you what i have, correct
+      something wrong, delete something, restrict how it's used, or give you a portable copy. you can also
+      object to processing and lodge a complaint with your data protection authority if you think i've handled
+      something badly.
+    </p>
+    <p>
+      in practice: IP hashes are pseudonymous rather than anonymous — a determined effort could reverse them —
+      so they count as personal data here, but there's no stored link to a name. a deletion request for a hash
+      usually just confirms nothing else identifiable exists. for a guestbook entry, comment or webmention, tell
+      me which one is yours (the page it was posted on and the name you used, or just the message text if you
+      posted anonymously) and i'll delete it.
+    </p>
+    <p>email me at <code>records [at] cheztervargas [dot] com</code>.</p>
+  </div>
+</section>
+
+<section class="page_section" id="cookies">
+  <div class="channel_label"><span class="channel_label_marker"></span><span>CH-15.5</span><strong>COOKIES</strong></div>
+  <div class="prose prose_page links_solid">
+    <p>
+      no cookies. the only client-side storage is <code>localStorage</code> for your shell on/off choice and
+      <code>sessionStorage</code> for the blog sidebar state, which clears when you close the tab. neither
+      reaches me.
+    </p>
+  </div>
+</section>
+
+<section class="contact_section page_section" id="requests">
+  <div class="channel_label"><span class="channel_label_marker"></span><span>CH-15.6</span><strong>CONTACT</strong></div>
+  <div class="terminal links_solid" role="region" aria-label="Contact terminal">
+    <span class="terminal_command"><span class="terminal_prompt">$</span> whoami</span>
+    <span class="terminal_output">chezter - the person who runs this site</span>
+    <span class="terminal_command"><span class="terminal_prompt">$</span> requests --scope</span>
+    <span class="terminal_output">reaction hashes · guestbook and comment submissions (name / website / message) ·
+      webmentions</span>
+    <span class="terminal_command"><span class="terminal_prompt">$</span> contact --send</span>
+    <span class="terminal_output">
+      email me at <code>records [at] cheztervargas [dot] com</code> and i'll
+      sort it out
+    </span>
+    <span class="terminal_command"><span class="terminal_prompt">$</span> <span class="terminal_cursor"></span></span>
+  </div>
+</section>
+
+{{ end }}
+
+{{ define "scripts" }}
+<script type="module" src="/js/shell.js"></script>
+{{ end }}
