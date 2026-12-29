@@ -62,8 +62,11 @@
   text-align: left;
 }
 
+.prose_post :is(p, ul, ol, dl, table, pre, blockquote, figure) {
+  margin: 0 0 1.2em;
+}
+
 .prose_post p {
-  margin: 0 0 1.1em;
   text-align: justify;
   hyphens: auto;
 }
@@ -77,26 +80,108 @@
   color: var(--signal);
 }
 
-.prose_post h2 {
-  margin: 1.6em 0 0.6em;
-  font-size: var(--text_lg);
+.prose_post :is(h1, h2, h3, h4, h5, h6) {
+  margin: 1.8em 0 0.6em;
   font-weight: 700;
-  line-height: 1.6;
-  letter-spacing: 0.1em;
+  line-height: 1.5;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
-.prose_post h2::before {
+.prose_post :is(h1, h2, h3, h4, h5, h6)::before {
   content: "§ ";
   color: var(--signal);
 }
 
-.prose_post strong,
-.prose_post b {
+.prose_post h1 {
+  font-size: 22px;
+}
+
+.prose_post h2 {
+  font-size: var(--text_lg);
+}
+
+.prose_post h3 {
+  font-size: 16px;
+}
+
+.prose_post h4 {
+  font-size: var(--text_md);
+  color: var(--mute);
+}
+
+.prose_post h5 {
+  font-size: var(--text_sm);
+  color: var(--mute);
+}
+
+.prose_post h6 {
+  font-size: var(--text_xs);
+  color: var(--mute);
+}
+
+.prose_post :is(strong, b) {
   font-weight: 400;
   font-synthesis: none;
   color: var(--signal);
   text-shadow: 1px 0 currentColor;
+}
+
+.prose_post del {
+  color: var(--mute);
+}
+
+.prose_post mark {
+  padding: 0 2px;
+  border-radius: 2px;
+  background: var(--signal_soft);
+  color: inherit;
+}
+
+.prose_post :is(ul, ol) {
+  padding-left: 3.2em;
+}
+
+.prose_post li {
+  margin-top: 0.3em;
+}
+
+.prose_post li::marker {
+  color: var(--signal);
+}
+
+.prose_post li > :is(p, ul, ol) {
+  margin-bottom: 0;
+}
+
+.prose_post li:has(> input[type="checkbox"]) {
+  list-style: none;
+}
+
+.prose_post dt {
+  font-weight: 700;
+}
+
+.prose_post dd {
+  margin: 0 0 0.6em;
+  padding-left: 18px;
+}
+
+.prose_post table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+}
+
+.prose_post :is(th, td) {
+  min-width: 80px;
+  padding: 6px 13px;
+  border: var(--border_soft);
+}
+
+.prose_post th {
+  color: var(--signal);
 }
 
 .prose_post code {
@@ -104,23 +189,29 @@
 }
 
 .prose_post pre {
-  margin: 1.2em 0;
   padding: 16px 18px;
   border-radius: 4px;
 }
 
+.prose_post pre code {
+  font-size: 1em;
+}
+
 .prose_post blockquote {
-  margin: 1.4em 0;
   padding: 4px 0 4px 22px;
-  border-left: var(--border);
-  font-size: 0.85em;
+  border-left: 3px solid var(--signal);
+  font-size: 0.9em;
   font-style: italic;
   color: var(--mute);
 }
 
+.prose_post blockquote > :last-child {
+  margin-bottom: 0;
+}
+
 .prose_post hr {
   height: 2px;
-  margin: 2.2em 0;
+  margin: 30px 0;
   border: 0;
   background: var(--rule);
 }
@@ -130,7 +221,7 @@
   display: block;
   width: 28px;
   margin: -10px auto 0;
-  background: var(--paper_2);
+  background: var(--paper);
   text-align: center;
   color: var(--mute_2);
 }
@@ -141,7 +232,7 @@
 }
 
 .prose_post .footnotes p {
-  margin: 0 0 0.5em;
+  margin-bottom: 0.5em;
   text-align: left;
 }
 
@@ -378,4 +469,3 @@
   font-size: var(--text_sm);
   color: var(--mute);
 }
-

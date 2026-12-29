@@ -48,3 +48,9 @@ disableKinds = ["taxonomy", "term"]
   
 [markup.goldmark.parser]
   wrapStandAloneImageWithinParagraph = false
+
+[markup.goldmark.extensions.extras.mark]
+  enable = true
+
+[markup.highlight]
+  noClasses = false
