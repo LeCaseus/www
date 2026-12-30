@@ -125,7 +125,7 @@ async function load_discussion() {
   if (nothing_loaded) {
     entry_count_element.textContent = "—";
     list_element.innerHTML =
-      '<li class="empty_message">couldn\'t load the log, refresh to try again.</li>';
+      '<li class="empty_message">Couldn\'t load the log, refresh to try again.</li>';
     return;
   }
 
@@ -143,18 +143,7 @@ async function load_discussion() {
   entry_count_element.textContent = items.length;
   list_element.innerHTML = items.length
     ? items.map((item) => item.html).join("")
-    : '<li class="empty_message">nothing logged yet.</li>';
-}
-
-function init_jump_to_form(form) {
-  const dock = document.querySelector("[data-jump-dock]");
-  dock.querySelector("[data-jump-form]").addEventListener("click", () => {
-    form.scrollIntoView({ behavior: "smooth", block: "center" });
-    form.elements.message.focus({ preventScroll: true });
-  });
-  new IntersectionObserver(([entry]) => {
-    dock.hidden = entry.isIntersecting;
-  }).observe(form);
+    : '<li class="empty_message">Nothing logged yet.</li>';
 }
 
 list_element.addEventListener(
@@ -170,12 +159,11 @@ if (form) {
   init_message_form({
     page,
     form,
-    published_text: "posted, thanks for reading.",
+    published_text: "Posted, thanks for reading.",
     held_text:
-      "sent, but it was held for review. it will appear once i've read it.",
+      "Sent, but it was held for review. It will appear once I've read it.",
     on_published: load_discussion,
   });
-  init_jump_to_form(form);
 }
 
 load_discussion();

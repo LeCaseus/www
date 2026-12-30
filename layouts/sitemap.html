@@ -14,7 +14,7 @@
 </section>
 
 <section class="page_section" id="pages">
-  <div class="channel_label"><span class="channel_label_marker"></span><span>CH-07.1</span><strong>PAGES</strong></div>
+  <h2 class="channel_label"><span class="channel_label_marker"></span><span>CH-07.1</span><strong>PAGES</strong></h2>
   <ul class="menu_list">
     {{ range site.Pages.ByParam "docid" }}
     {{ if or (not .Params.docid) (le .Params.docid $.Params.docid) }}{{ continue }}{{ end }}
@@ -46,7 +46,7 @@
 </section>
 
 <section class="page_section" id="tags">
-  <div class="channel_label"><span class="channel_label_marker"></span><span>CH-07.2</span><strong>TAGS</strong></div>
+  <h2 class="channel_label"><span class="channel_label_marker"></span><span>CH-07.2</span><strong>TAGS</strong></h2>
   {{ $entries := where site.RegularPages "Section" "in" (slice "blog" "notes") }}
   {{ $used := slice }}
   {{ range $entries }}{{ range .Params.tags }}{{ $used = $used | append . }}{{ end }}{{ end }}

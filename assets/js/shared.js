@@ -272,9 +272,9 @@ export function init_eeg_trace() {
 export function init_shell_toggle() {
   const checkbox = document.querySelector("[data-shell-toggle]");
   const root = document.documentElement;
-  checkbox.checked = !root.hasAttribute("data-minimal");
+  checkbox.checked = root.hasAttribute("data-maximal");
   checkbox.addEventListener("change", () => {
-    root.toggleAttribute("data-minimal", !checkbox.checked);
+    root.toggleAttribute("data-maximal", checkbox.checked);
     localStorage.setItem("cv.shell", checkbox.checked ? "on" : "off");
   });
 }
@@ -340,7 +340,21 @@ export function escape_html(value) {
   );
 }
 
+function init_back_to_top() {
+  const dock = document.querySelector("[data-top-dock]");
+  dock.querySelector("[data-back-to-top]").addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    document
+      .querySelector(".app_main")
+      .scrollTo({ top: 0, behavior: "smooth" });
+  });
+  new IntersectionObserver(([entry]) => {
+    dock.hidden = entry.isIntersecting;
+  }).observe(document.querySelector("[data-top-sentinel]"));
+}
+
 export function init_shell() {
+  init_back_to_top();
   init_hero_ecg();
   init_shell_toggle();
   start_clock();

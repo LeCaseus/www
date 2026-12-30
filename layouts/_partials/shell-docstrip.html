@@ -2,31 +2,31 @@
 <label for="docstrip-toggle" class="panel_label accordion_summary doc_strip_summary">
   // SUBJECT RECORD
 </label>
-<div class="doc_strip accordion_content">
+<dl class="doc_strip accordion_content">
   <div class="doc_strip_field">
-    <span class="doc_strip_field_label">SUBJECT</span>
-    <span class="doc_strip_field_value doc_strip_field_value_highlight">C-353 · CHEZTER VARGAS</span>
+    <dt class="doc_strip_field_label">SUBJECT</dt>
+    <dd class="doc_strip_field_value doc_strip_field_value_highlight">C-353 · CHEZTER VARGAS</dd>
   </div>
   <div class="doc_strip_field">
-    <span class="doc_strip_field_label">CLASSIFICATION</span>
-    <span class="doc_strip_field_value">{{ if .Params.classification }}{{ .Params.classification }}{{ else if eq
-      .Section "blog" }}BLOG ENTRY{{ else }}PUBLIC RECORD{{ end }}</span>
+    <dt class="doc_strip_field_label">CLASSIFICATION</dt>
+    <dd class="doc_strip_field_value">{{ if .Params.classification }}{{ .Params.classification }}{{ else if eq
+      .Section "blog" }}BLOG ENTRY{{ else }}PUBLIC RECORD{{ end }}</dd>
   </div>
   <div class="doc_strip_field">
-    <span class="doc_strip_field_label">DOCUMENT ID</span>
-    <span class="doc_strip_field_value">{{ if .Params.docid }}{{ .Params.docid }}{{ else if not .Date.IsZero }}{{
-      .Date.Format "2006-01-02" }}{{ end }}</span>
+    <dt class="doc_strip_field_label">DOCUMENT ID</dt>
+    <dd class="doc_strip_field_value">{{ if .Params.docid }}{{ .Params.docid }}{{ else if not .Date.IsZero }}{{
+      .Date.Format "2006-01-02" }}{{ end }}</dd>
   </div>
   <div class="doc_strip_field">
-    <span class="doc_strip_field_label">VITALS</span>
-    <span class="doc_strip_field_value">STABLE</span>
+    <dt class="doc_strip_field_label">VITALS</dt>
+    <dd class="doc_strip_field_value">STABLE</dd>
   </div>
   <div class="doc_strip_field">
-    <span class="doc_strip_field_label">DEFAULT STATE</span>
-    <span class="doc_strip_field_value">INDIVIDUALLY IDLE</span>
+    <dt class="doc_strip_field_label">DEFAULT STATE</dt>
+    <dd class="doc_strip_field_value">INDIVIDUALLY IDLE</dd>
   </div>
   <div class="doc_strip_field">
-    <span class="doc_strip_field_label">ORIGIN</span>
-    <span class="doc_strip_field_value">3RR0R: YF29k9A8L9Q= © 2026</span>
+    <dt class="doc_strip_field_label">ORIGIN</dt>
+    <dd class="doc_strip_field_value">3RR0R: YF29k9A8L9Q= © 2026</dd>
   </div>
-</div>
+</dl>

@@ -17,10 +17,10 @@
       <p class="p-summary post_lede">{{ .Params.summary }}</p>
     </header>
 
-    <aside class="post_heart" data-post-heart data-slug="{{ .Slug }}">
+    <div class="post_heart" data-post-heart data-slug="{{ .Slug }}">
       <span class="post_heart_label">press me</span>
       <div class="heart_button" title="react to this post">
-        <input type="checkbox" class="heart_checkbox" data-heart-checkbox />
+        <input type="checkbox" class="heart_checkbox" data-heart-checkbox aria-label="React to this post" />
         <div class="heart_sprite" aria-hidden="true"></div>
         <svg class="heart_celebrate" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
           <polygon points="10,10 16,10 16,16"></polygon>
@@ -32,7 +32,7 @@
         </svg>
       </div>
       <span class="post_heart_count" data-heart-count>—</span>
-    </aside>
+    </div>
 
     <div class="e-content prose prose_post links_underline">
       {{ .Content }}

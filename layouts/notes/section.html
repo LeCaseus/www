@@ -14,9 +14,9 @@
 </section>
 
 <section class="page_section" id="feed">
-  <div class="channel_label"><span
+  <h2 class="channel_label"><span
       class="channel_label_marker"></span><span>CH-04.1</span><strong>LIVE&nbsp;FEED</strong>
-  </div>
+  </h2>
   {{ $notes := (where .Site.RegularPages "Section" "notes").ByDate.Reverse }}
   {{ $allTags := slice }}
   {{- range $notes }}{{ range .Params.tags }}{{ $allTags = $allTags | append . }}{{ end }}{{ end -}}
@@ -63,15 +63,15 @@
       <div class="tag_row">{{ range . }}<span class="p-category" data-tag="{{ . }}">{{ . }}</span>{{ end }}</div>
       {{ end }}
       <div class="note_card_footer">
-        <a class="u-url u-uid action_button" href="{{ .RelPermalink }}">open [↵]</a>
-        <a class="action_button" href="{{ .RelPermalink }}#discussion">comment
+        <a class="u-url u-uid action_button" href="{{ .RelPermalink }}">Open [↵]</a>
+        <a class="action_button" href="{{ .RelPermalink }}#discussion">Comment
           [C]</a>
-        <button type="button" class="action_button" data-copy-link data-permalink="{{ .Permalink }}">share [S]</button>
+        <button type="button" class="action_button" data-copy-link data-permalink="{{ .Permalink }}">Share [S]</button>
       </div>
     </li>
     {{ end }}
     {{ else }}
-    <li class="empty_message">no transmissions yet.</li>
+    <li class="empty_message">No transmissions yet.</li>
     {{ end }}
   </ul>
   <div class="note_feed_sentinel" data-feed-sentinel aria-hidden="true"></div>

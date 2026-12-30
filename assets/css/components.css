@@ -388,6 +388,7 @@
 /* ---------- overlays ---------- */
 
 .crt_overlay {
+  display: none;
   position: fixed;
   inset: 0;
   z-index: 500;
@@ -475,3 +476,66 @@
   z-index: 500;
 }
 
+/* ---------- semantic element resets ---------- */
+
+h2.channel_label {
+  margin-top: 0;
+  font-weight: 400;
+}
+
+.doc_strip,
+.doc_strip dd,
+.vital_chip dl,
+.vital_chip dd,
+.log_entries {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav_panel ul {
+  display: contents;
+  list-style: none;
+}
+
+.nav_panel li {
+  display: grid;
+}
+
+.skip_link {
+  position: absolute;
+  left: -9999px;
+}
+
+.skip_link:focus {
+  left: 8px;
+  top: 8px;
+  z-index: 600;
+  padding: 8px 12px;
+  background: var(--paper);
+}
+
+.archive_list a {
+  grid-template-columns: 1fr max-content;
+}
+
+.command_heading.archive_year {
+  margin: 56px 0 0;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--signal);
+  font-size: var(--text_lg);
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.archive_year + .archive_list li:first-child {
+  border-top: 0;
+}
+
+.top_sentinel {
+  height: 1px;
+}
+
+.scroll_dock .action_button {
+  font-family: var(--mono);
+}

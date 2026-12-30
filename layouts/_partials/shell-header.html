@@ -1,15 +1,13 @@
-<header class="status_bar" role="banner">
-  <div class="status_bar_left">
+<header class="status_bar">
+  <a class="status_bar_left" href="/" aria-label="Home">
     <span class="pulse_dot" aria-hidden="true"></span>
     <span class="status_bar_label">ELECTRODES CONNECTED</span>
-  </div>
+  </a>
   <div class="status_bar_center">{{ .Params.statusline }}</div>
   <div class="status_bar_right">
-    <span> prefer minimalism? -></span>
-    <label class="theme_switch" aria-label="Toggle shell">
-      <input type="checkbox" class="theme_switch_input" data-shell-toggle />
-    </label>
-    {{ partial "shell-blog-nav-trigger.html" . }}
     {{ partial "shell-mobilenav.html" . }}
+    <label class="theme_switch">
+      <input type="checkbox" class="theme_switch_input" data-shell-toggle aria-label="Full dashboard layout" />
+    </label>
   </div>
 </header>

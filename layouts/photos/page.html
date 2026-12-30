@@ -1,7 +1,7 @@
 {{ define "main" }}
 
 <section class="page_section" id="frame">
-  <div class="channel_label"><span class="channel_label_marker"></span><span>CH-05.2</span><strong>FRAME</strong></div>
+  <h2 class="channel_label"><span class="channel_label_marker"></span><span>CH-05.2</span><strong>FRAME</strong></h2>
   <article class="h-entry">
     {{ $images := .Resources.ByType "image" }}
     {{ $ratio := 1.0 }}
@@ -29,7 +29,7 @@
     {{ with .Content }}<div class="e-content prose prose_page links_solid">{{ . }}</div>{{ end }}
     <a class="u-url" href="{{ .Permalink }}" hidden>{{ .Permalink }}</a>
   </article>
-  <div class="link_row links_quiet"><a href="/photos">go back</a></div>
+  <div class="link_row links_quiet"><a href="/photos">Go back</a></div>
 </section>
 
 {{ end }}

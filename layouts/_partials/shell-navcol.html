@@ -9,7 +9,9 @@
   (dict "href" "/contact/" "idx" "CH-06" "lbl" "CONTACT/")
   (dict "href" "/sitemap/" "idx" "CH-07" "lbl" "MORE/")
   }}
+  <ul>
   {{ range $tree }}
+  <li>
   <a class="nav_link nav_link_root{{ if eq .href $.RelPermalink }} is_active{{ end }}" href="{{ .href }}">
     <span class="nav_link_index">{{ .idx }}</span><span class="nav_link_label">{{ .lbl }}</span>
   </a>
@@ -25,7 +27,9 @@
     {{ end }}
   </div>
   {{ end }}
+  </li>
   {{ end }}
+  </ul>
   <div class="webring_list">
     <div class="panel_label">// WEBRINGS</div>
     {{ $webrings := slice
@@ -50,14 +54,16 @@
     "https://webwriterscollective.com/webring/previous/cheztervargas.com/" "next"
     "https://webwriterscollective.com/webring/next/cheztervargas.com/")
     }}
+    <ul>
     {{ range $webrings }}
-    <div class="webring_row">
+    <li class="webring_row">
       {{ if .prev }}<a class="webring_step" href="{{ .prev }}" aria-label="Previous site in the {{ .name }} webring">←</a>{{
       else }}<span></span>{{ end }}
       <a class="webring_name" href="{{ .hub }}">{{ .name }}</a>
       {{ if .next }}<a class="webring_step" href="{{ .next }}" aria-label="Next site in the {{ .name }} webring">→</a>{{ else
       }}<span></span>{{ end }}
-    </div>
+    </li>
     {{ end }}
+    </ul>
   </div>
 </nav>

@@ -15,10 +15,6 @@
     white-space: nowrap;
   }
 
-  .status_bar {
-    grid-template-columns: 1fr auto;
-  }
-
   .status_bar_center {
     display: none;
   }
@@ -86,20 +82,20 @@
     --content_width: 402px; /* fits from 430px */
   }
 
-  body[data-shell="dashboard"] {
+  :root[data-maximal] body {
     gap: 8px;
     padding: 8px 0;
   }
 
-  .app_main {
+  :root[data-maximal] .app_main {
     padding: 0 12px;
   }
 
-  .doc_strip {
+  :root[data-maximal] .doc_strip {
     display: none;
   }
 
-  .status_bar {
+  :root[data-maximal] .status_bar {
     gap: 8px;
     padding: 8px 12px;
   }
@@ -352,16 +348,16 @@
 /* ---------- short screens (landscape phones) ---------- */
 
 @media (max-height: 600px) {
-  body[data-shell="dashboard"] {
+  :root[data-maximal] body {
     gap: 8px;
     padding: 8px;
   }
 
-  .doc_strip {
+  :root[data-maximal] .doc_strip {
     display: none;
   }
 
-  .status_bar {
+  :root[data-maximal] .status_bar {
     padding: 4px 16px;
   }
 

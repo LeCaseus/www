@@ -1,21 +1,5 @@
 /* ---------- page grid ---------- */
 
-body[data-shell="dashboard"] {
-  height: 100dvh;
-  min-height: 0;
-  overflow: hidden;
-  display: grid;
-  gap: 16px;
-  padding: 16px;
-  grid-template-columns: 300px 1fr 300px;
-  grid-template-rows: auto auto 1fr auto;
-  grid-template-areas:
-    "status status status"
-    "doc    doc    doc"
-    "left   main   right"
-    "footer footer footer";
-}
-
 .status_bar {
   grid-area: status;
 }
@@ -67,10 +51,9 @@ body[data-shell="dashboard"] {
   justify-content: space-between;
   align-items: center;
   gap: 24px;
-  padding: 8px 16px;
-  border: var(--border);
-  background: var(--signal);
-  color: var(--paper);
+  width: var(--content_width);
+  margin: 0 auto;
+  padding-top: 16px;
   font-size: var(--text_sm);
   font-weight: 700;
   letter-spacing: 0.04em;
@@ -78,14 +61,17 @@ body[data-shell="dashboard"] {
   white-space: nowrap;
 }
 
-.status_bar .pulse_dot {
-  --pulse_colour: color-mix(in srgb, var(--paper) 45%, transparent);
-  margin-right: 8px;
-  vertical-align: middle;
-  background: var(--paper);
+.status_bar_left {
+  display: inline-flex;
+  padding: 12px 12px 12px 0;
+}
+
+.status_bar_label {
+  display: none;
 }
 
 .status_bar_center {
+  display: none;
   flex: 1;
   text-align: center;
   opacity: 0.8;
@@ -135,28 +121,10 @@ body[data-shell="dashboard"] {
   background-color: var(--true);
 }
 
-@media (max-width: 64em) {
-  .status_bar_right > span {
-    display: none;
-  }
-}
-
-@media (max-width: 52em) {
-  .status_bar_center {
-    display: none;
-  }
-}
-
-@media (max-width: 28em) {
-  .status_bar_label {
-    display: none;
-  }
-}
-
 /* ---------- document strip ---------- */
 
 .doc_strip {
-  display: grid;
+  display: none;
   grid-template-columns: repeat(6, 1fr);
   border: var(--border);
 }
@@ -191,7 +159,7 @@ body[data-shell="dashboard"] {
 /* ---------- side panel (vitals + blog navigation) ---------- */
 
 .side_panel {
-  display: flex;
+  display: none;
   flex-direction: column;
   gap: 16px;
   min-height: 0;
@@ -393,7 +361,7 @@ body[data-shell="dashboard"] {
 /* ---------- footer bar ---------- */
 
 .footer_bar {
-  display: grid;
+  display: none;
   grid-template-columns: 150px 1fr 150px;
   border: var(--border);
 }
@@ -482,4 +450,3 @@ body[data-shell="dashboard"] {
 .ecg_rhythm {
   color: var(--violet);
 }
-

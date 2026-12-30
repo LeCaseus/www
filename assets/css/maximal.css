@@ -1,0 +1,116 @@
+/* the full dashboard shell, opted into with the status bar switch */
+
+:root[data-maximal] body {
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+  display: grid;
+  gap: 16px;
+  padding: 16px;
+  grid-template-columns: 1fr;
+  grid-template-rows: auto auto 1fr auto;
+  grid-template-areas: "status" "doc" "main" "footer";
+}
+
+:root[data-maximal] .status_bar {
+  width: auto;
+  margin: 0;
+  padding: 8px 16px;
+  border: var(--border);
+  background: var(--signal);
+  color: var(--paper);
+  box-shadow: var(--glow_box);
+}
+
+:root[data-maximal] .status_bar_left {
+  padding: 0;
+}
+
+:root[data-maximal] .status_bar .pulse_dot {
+  --pulse_colour: color-mix(in srgb, var(--paper) 45%, transparent);
+  width: 6px;
+  height: 6px;
+  margin-right: 8px;
+  align-self: center;
+  background: var(--paper);
+}
+
+:root[data-maximal] .app_main {
+  padding: 0 24px;
+  border: var(--border);
+  overflow: auto;
+}
+
+:root[data-maximal] .footer_bar {
+  display: grid;
+}
+
+@media (min-width: 28.01em) {
+  :root[data-maximal] .status_bar_label {
+    display: inline;
+  }
+}
+
+@media (min-width: 53.26em) {
+  :root[data-maximal] .status_bar_center {
+    display: block;
+  }
+}
+
+@media (min-width: 73.01em) {
+  :root[data-maximal] body {
+    grid-template-columns: 300px 1fr;
+    grid-template-areas: "status status" "doc doc" "left main" "footer footer";
+  }
+
+  :root[data-maximal] .doc_strip {
+    display: grid;
+  }
+
+  :root[data-maximal] .side_panel {
+    display: flex;
+  }
+}
+
+@media (min-width: 92.76em) {
+  :root[data-maximal] body {
+    grid-template-columns: 300px 1fr 300px;
+    grid-template-areas: "status status status" "doc doc doc" "left main right" "footer footer footer";
+  }
+
+  :root[data-maximal] .mobile_nav_toggle {
+    display: none;
+  }
+
+  :root[data-maximal] .nav_panel {
+    position: static;
+    width: auto;
+    visibility: visible;
+    transform: none;
+  }
+}
+
+:root[data-maximal] .crt_overlay {
+  display: block;
+}
+
+:root[data-maximal] body {
+  background:
+    linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 100% 28px,
+    var(--paper);
+  background-attachment: fixed;
+}
+
+@media (min-width: 43.26em) {
+  :root[data-maximal] .post_header {
+    margin-top: 40px;
+  }
+
+  :root[data-maximal] .hero_intro {
+    padding-top: 40px;
+  }
+}
+
+:root[data-maximal] .scroll_dock .action_button {
+  right: 0;
+}

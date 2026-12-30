@@ -5,19 +5,23 @@
   {{ partial "head.html" . }}
 </head>
 
-<body data-shell="dashboard">
+<body>
+  <a class="skip_link" href="#main">Skip to content</a>
   <div class="crt_overlay" aria-hidden="true"></div>
   <!-- <div id="snowfall"></div> -->
   
   {{ partial "shell-header.html" . }}
   {{ partial "shell-docstrip.html" . }}
-  {{ if ne .Section "blog" }}{{ partial "shell-speccol.html" . }}{{ end }}
-  {{ partial "shell-speccol-blog.html" . }}
+  {{ partial "shell-speccol.html" . }}
 
-  <main class="app_main">
+  <main class="app_main" id="main" tabindex="-1">
+    <div class="top_sentinel" data-top-sentinel aria-hidden="true"></div>
     {{ block "main" . }}{{ end }}
     {{ block "discussion" . }}{{ partial "discussion.html" (dict "targetUrl" .Permalink) }}{{ end }}
     {{ partial "foot.html" . }}
+    <div class="scroll_dock" data-top-dock hidden>
+      <button type="button" class="action_button" data-back-to-top aria-label="Back to top">^</button>
+    </div>
   </main>
 
   {{ partial "shell-navcol.html" . }}
@@ -26,7 +30,7 @@
   <a href="https://RNSAFFN.com/poison2/" hidden>archive</a>
   <a href="http://utnvcfjev63rik5rdu26umns5s6qmzvzq4t2hunu25w5efn36ntlduid.onion/" hidden>index</a>
 
-  {{ range slice "shell" "main" "notes" "photos" "now" "projects" "blog-list" "reaction" "discussion" "guestbook" "specimen" }}
+  {{ range slice "shell" "main" "notes" "photos" "now" "projects" "reaction" "discussion" "guestbook" "search" "specimen" }}
   {{ $script := resources.Get (printf "js/%s.js" .) | js.Build (dict "format" "esm" "minify" true "externals" (slice "./specimen.js" "/vendor/*")) }}
   {{ $script.Publish }}
   {{ end }}
@@ -34,7 +38,6 @@
   <!-- <script src="https://cdn.jsdelivr.net/npm/@erikwatson/snowfall@4.5.3/dist/index.umd.min.js"></script> -->
   <!-- <script src="/xmas_snowfall.js"></script> -->
 
-  <script type="module" src="/js/blog-list.js"></script>
   {{ block "scripts" . }}{{ end }}
 </body>
 

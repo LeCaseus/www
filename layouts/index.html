@@ -41,9 +41,9 @@
 </section>
 
 <section class="module_grid" id="subject-file" data-screen-label="1.1 Subject file">
-  <div class="channel_label"><span
+  <h2 class="channel_label"><span
       class="channel_label_marker"></span><span>CH-01.1</span><strong>SUBJECT&nbsp;FILE</strong><span
-      class="channel_label_note">// a glimpse of who</span></div>
+      class="channel_label_note">// a glimpse of who</span></h2>
   <div class="module_two_thirds">
     <div class="terminal terminal_flush" role="region" aria-label="Subject summary">
       <span class="terminal_command"><span class="terminal_prompt">$</span> cat ./summary.txt</span>
@@ -73,8 +73,8 @@
 </section>
 
 <section class="module_grid" id="specimen-and-transmission" data-screen-label="1.2 Specimen">
-  <div class="channel_label"><span class="channel_label_marker"></span><span>CH-01.2</span><strong>INCOMING
-      TRANSMISSION</strong><span class="channel_label_note">// drag to rotate</span></div>
+  <h2 class="channel_label"><span class="channel_label_marker"></span><span>CH-01.2</span><strong>INCOMING
+      TRANSMISSION</strong><span class="channel_label_note">// drag to rotate</span></h2>
   <div class="module_half">
     <div class="model_viewer model_viewer_short" data-specimen-viewer>
       <canvas></canvas>
@@ -117,10 +117,10 @@
 </section>
 
 <section id="log" data-screen-label="1.3 Kernel log">
-  <div class="channel_label"><span class="channel_label_marker"></span><span>CH-01.3</span><strong>LATEST
-      ENTRIES</strong><span class="channel_label_note">// recent blogs and notes</span></div>
+  <h2 class="channel_label"><span class="channel_label_marker"></span><span>CH-01.3</span><strong>LATEST
+      ENTRIES</strong><span class="channel_label_note">// recent blogs and notes</span></h2>
   <div class="log_box">
-    <div class="log_entries">
+    <ol class="log_entries">
       {{ range first 12 ((where .Site.RegularPages "Section" "in" (slice "blog" "notes" "photos")).ByDate.Reverse) }}
       {{ $is_post := eq .Section "blog" }}
       {{ $is_photo := eq .Section "photos" }}
@@ -128,24 +128,24 @@
       {{ $summary := .Params.summary | default (.Description | default "") }}
       {{ $body := .Content | plainify | htmlUnescape }}
       {{ $msg := cond $is_post (cond $summary (printf "%s: %s" (.Title | upper) $summary) .Title) (cond (and $is_photo (not (trim $body " \n"))) .Title $body) | truncate 200 }}
-      <div class="log_entry">
-        <div class="log_entry_time" data-iso='{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}'
-          title='{{ .Date.Format "2 January 2006, 15:04" }}'>{{ .Date.Format "2 Jan 2006" }}</div>
+      <li class="log_entry">
+        <time class="log_entry_time" data-iso='{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}'
+          title='{{ .Date.Format "2 January 2006, 15:04" }}'>{{ .Date.Format "2 Jan 2006" }}</time>
         <div class="level_badge" data-lvl="{{ $lvl }}">{{ $lvl }}</div>
         <div class="log_entry_message links_dotted">
           <p class="log_entry_text"><a href="{{ .RelPermalink }}">{{ $msg }}</a></p>
           {{ with .Params.tags }}<div class="tag_row">{{ range . }}<span data-tag="{{ . }}">{{ . }}</span>{{ end
             }}</div>{{ end }}
         </div>
-      </div>
+      </li>
       {{ end }}
-    </div>
+    </ol>
   </div>
 </section>
 
 <section id="buttons" data-screen-label="1.4 Buttons">
-  <div class="channel_label"><span class="channel_label_marker"></span><span>CH-01.4</span><strong>88x31
-      BUTTONS</strong><span class="channel_label_note">// the wall of buttons</span></div>
+  <h2 class="channel_label"><span class="channel_label_marker"></span><span>CH-01.4</span><strong>88x31
+      BUTTONS</strong><span class="channel_label_note">// the wall of buttons</span></h2>
   <ul class="button_wall">
     <li><a href="https://cheztervargas.com/"><img src="/buttons/site_button.gif" alt="My own site button"
           width="88" height="31"></a></li>

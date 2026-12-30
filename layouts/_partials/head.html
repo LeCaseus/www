@@ -4,7 +4,7 @@
 <script>
   (function () {
     var dark_query = matchMedia('(prefers-color-scheme: dark)');
-    document.documentElement.toggleAttribute('data-minimal', localStorage.getItem('cv.shell') === 'off');
+    document.documentElement.toggleAttribute('data-maximal', localStorage.getItem('cv.shell') === 'on');
     var apply_theme = function () {
       document.documentElement.dataset.theme = dark_query.matches ? 'dark' : 'light';
     };
@@ -17,7 +17,7 @@
 <meta name="description" content="{{ . }}" />
 {{ end }}
 {{ $parts := slice }}
-{{ range slice "tokens" "base" "components" "shell" "main" "pages" "messages" "notes" "blog" "overrides" }}
+{{ range slice "tokens" "base" "components" "shell" "main" "pages" "messages" "notes" "blog" "overrides" "maximal" }}
 {{ $parts = $parts | append (resources.Get (printf "css/%s.css" .)) }}
 {{ end }}
 {{ with $parts | resources.Concat "css/styles.css" | minify | fingerprint }}

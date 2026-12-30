@@ -3,9 +3,6 @@
 .app_main {
   min-height: 0;
   min-width: 0;
-  padding: 0 24px;
-  border: var(--border);
-  overflow: auto;
 }
 
 .app_main > section,
@@ -17,7 +14,7 @@
 }
 
 .hero_intro {
-  padding-top: 40px;
+  padding-top: 16px;
 }
 
 .hero_eyebrow {

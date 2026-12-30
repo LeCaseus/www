@@ -203,7 +203,7 @@
 
 .scroll_dock .action_button {
   position: absolute;
-  right: 0;
+  right: 16px;
   bottom: 0;
   background: var(--paper_2);
 }
@@ -230,4 +230,3 @@
 #discussion .prose_page {
   margin-top: 16px;
 }
-

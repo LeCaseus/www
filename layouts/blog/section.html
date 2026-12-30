@@ -17,14 +17,23 @@
       better understand, articulate, and document the world I live in.
     </p>
     <p>
-      Browse the readings by tags or explore individual entries through the sidebar. The same options can be found by
-      pressing the <em>BLOG</em> button at the upper right corner when the sidebar is hidden.
-    </p>
-    <p>
       For those wishing to monitor new developments, the <a href="https://cheztervargas.com/blog/feed.xml"><strong>./blog.rss</strong></a> provides automatic updates whenever a new
       reading is published, with no appointment necessary. ;b
     </p>
   </div>
+</section>
+
+<section class="page_section" id="archive">
+  <h2 class="channel_label"><span class="channel_label_marker"></span><span>CH-03.1</span><strong>ARCHIVE</strong></h2>
+  <p class="links_solid"><a href="/search/">Search the blog</a></p>
+  {{ range .RegularPages.GroupByDate "2006" }}
+  <h3 class="command_heading archive_year">{{ .Key }}</h3>
+  <ul class="link_list archive_list">
+    {{ range .Pages }}
+    <li><a href="{{ .RelPermalink }}"><span>{{ .Title }}</span><time class="link_list_path" datetime='{{ .Date.Format "2006-01-02" }}'>{{ .Date.Format "2006-01-02" }}</time></a></li>
+    {{ end }}
+  </ul>
+  {{ end }}
 </section>
 
 {{ end }}
