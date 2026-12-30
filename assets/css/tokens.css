@@ -56,10 +56,10 @@
   --mono: "Fira Code", ui-monospace, "JetBrains Mono", Menlo, monospace;
   --pixel_display: "Press Start 2P", var(--mono);
 
-  --text_xs: 11px;
-  --text_sm: 13px;
-  --text_md: 15px;
-  --text_lg: 18px;
+  --text_xs: 0.8125rem;
+  --text_sm: 0.9375rem;
+  --text_md: 1.0625rem;
+  --text_lg: 1.25rem;
 
   --border: 1px solid var(--signal);
   --border_soft: 2px solid var(--rule);
@@ -100,4 +100,3 @@
   --tag_hue: 140;
   --tag_colour: hsl(var(--tag_hue) var(--tag_s) var(--tag_l));
 }
-

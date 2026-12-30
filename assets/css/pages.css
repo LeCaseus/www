@@ -173,7 +173,7 @@
 
 .tag_group {
   display: grid;
-  grid-template-columns: 112px 1fr;
+  grid-template-columns: 10em 1fr;
   gap: 16px;
   padding: 14px 16px;
   border: var(--border_soft);
@@ -259,4 +259,3 @@
   border: var(--border);
   background: var(--paper_2);
 }
-

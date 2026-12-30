@@ -1,5 +1,12 @@
 /* the full dashboard shell, opted into with the status bar switch */
 
+:root[data-maximal] {
+  --text_xs: 11px;
+  --text_sm: 13px;
+  --text_md: 15px;
+  --text_lg: 18px;
+}
+
 :root[data-maximal] body {
   height: 100dvh;
   min-height: 0;
