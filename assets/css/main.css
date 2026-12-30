@@ -200,7 +200,7 @@
 
 .channel_label {
   display: grid;
-  grid-template-columns: auto max-content max-content 1fr;
+  grid-template-columns: auto max-content auto 1fr;
   align-items: center;
   gap: 14px;
   margin-bottom: 16px;
@@ -417,7 +417,7 @@
 
 .log_entry {
   display: grid;
-  grid-template-columns: 110px 90px 1fr;
+  grid-template-columns: 7.5em 6.5em 1fr;
   gap: 18px;
   padding: 14px 18px;
   border-bottom: var(--border_dotted);
@@ -443,7 +443,7 @@
 
 .log_entry .level_badge {
   padding-top: 2px;
-  text-align: center;
+  text-align: left;
 }
 
 .log_entry .level_badge::before {

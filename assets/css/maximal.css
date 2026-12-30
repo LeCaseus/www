@@ -121,3 +121,15 @@
 :root[data-maximal] .scroll_dock .action_button {
   right: 0;
 }
+
+:root[data-maximal] .terminal {
+  font-size: var(--text_md);
+}
+
+:root[data-maximal] .terminal .info_table {
+  font-size: var(--text_sm);
+}
+
+:root[data-maximal] .intro_box {
+  font-size: var(--text_md);
+}

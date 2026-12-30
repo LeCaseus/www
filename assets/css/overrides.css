@@ -110,3 +110,9 @@ body:has(#mobile-nav-check:checked) .nav_panel {
   visibility: visible;
   transform: translateX(0);
 }
+
+.terminal,
+.terminal .info_table,
+.intro_box {
+  font-size: var(--text_sm);
+}
