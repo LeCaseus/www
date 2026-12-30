@@ -1,5 +1,5 @@
 {{- $entries := slice -}}
 {{- range where .Site.RegularPages "Section" "blog" -}}
-{{- $entries = $entries | append (dict "url" .RelPermalink "text" (.Plain | htmlUnescape)) -}}
+{{- $entries = $entries | append (dict "url" .RelPermalink "title" .Title "text" (.Plain | htmlUnescape)) -}}
 {{- end -}}
 {{- $entries | jsonify -}}
