@@ -17,21 +17,21 @@ function load_entries() {
       entry_count_element.textContent = entries.length;
       entries_element.innerHTML = entries.length
         ? entries.map(render_message).join("")
-        : '<li class="empty_message">no entries yet, be the first.</li>';
+        : '<li class="empty_message">No entries yet, be the first.</li>';
     })
     .catch(() => {
       entry_count_element.textContent = "—";
       entries_element.innerHTML =
-        '<li class="empty_message">couldn\'t load entries, refresh to try again.</li>';
+        '<li class="empty_message">Couldn\'t load entries, refresh to try again.</li>';
     });
 }
 
 init_message_form({
   page,
   form: document.querySelector("[data-gb-form]"),
-  published_text: "signed, thanks for signing.",
+  published_text: "Signed, thanks for signing.",
   held_text:
-    "signed, but it was held for review. it will appear once i've read it.",
+    "Signed, but it was held for review. It will appear once I've read it.",
   on_published: load_entries,
 });
 

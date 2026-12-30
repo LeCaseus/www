@@ -100,7 +100,7 @@ export function init_message_form({
 
     const message = field_value("message");
     if (!message) {
-      set_status("message can't be empty.", "err");
+      set_status("Message can't be empty.", "err");
       return;
     }
 
@@ -114,7 +114,7 @@ export function init_message_form({
     };
 
     submit_button.disabled = true;
-    set_status("sending…");
+    set_status("Sending…");
 
     try {
       const response = await fetch(messages_endpoint, {
@@ -124,7 +124,7 @@ export function init_message_form({
       });
 
       if (response.status === 429) {
-        set_status("hourly limit reached — try again later.", "err");
+        set_status("Hourly limit reached — try again later.", "err");
         return;
       }
 
@@ -132,7 +132,7 @@ export function init_message_form({
         if (response.status === 400) refresh_message_token();
         const error_body = await response.json().catch(() => null);
         set_status(
-          error_body?.message || "something didn't go through — try again.",
+          error_body?.message || "Something didn't go through — try again.",
           "err",
         );
         return;
@@ -148,7 +148,7 @@ export function init_message_form({
       }
       set_status(held_text, "ok");
     } catch {
-      set_status("couldn't reach the server — try again in a bit.", "err");
+      set_status("Couldn't reach the server — try again in a bit.", "err");
     } finally {
       submit_button.disabled = false;
     }

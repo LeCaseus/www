@@ -13,9 +13,9 @@ function init_copy_link() {
       const original_label = button.textContent;
       try {
         await navigator.clipboard.writeText(button.dataset.permalink);
-        button.textContent = "copied!";
+        button.textContent = "Copied!";
       } catch {
-        button.textContent = "failed";
+        button.textContent = "Failed";
       } finally {
         setTimeout(() => {
           button.textContent = original_label;
