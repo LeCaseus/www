@@ -133,3 +133,13 @@
 :root[data-maximal] .intro_box {
   font-size: var(--text_md);
 }
+
+@media (min-width: 43.26em) {
+  :root[data-maximal] .post_title {
+    font-size: 20px;
+  }
+}
+
+:root[data-maximal] .prose_post > p:first-of-type::first-letter {
+  font-size: 52px;
+}

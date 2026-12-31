@@ -261,17 +261,6 @@
     max-width: var(--content_width);
   }
 
-  .link_row {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 8px;
-    word-break: break-all;
-  }
-
-  .link_row .dot {
-    display: none;
-  }
-
   .message_form {
     width: 100%;
   }
@@ -311,7 +300,7 @@
   }
 
   .post_title {
-    font-size: 16px;
+    font-size: 20px;
   }
 
   .post_heart {
@@ -371,5 +360,41 @@
 
   .ecg {
     height: 40px;
+  }
+}
+
+/* ---------- phone fixes ---------- */
+
+@media (max-width: 43.25em) {
+  .hero_eyebrow {
+    font-size: 0.6875rem;
+    letter-spacing: 0.08em;
+  }
+
+  .ascii_portrait {
+    width: 100%;
+    font-size: calc((var(--content_width) - 2px) / 49.2);
+  }
+
+  .channel_label {
+    grid-template-columns: auto max-content 1fr;
+    row-gap: 4px;
+  }
+
+  .channel_label_note {
+    grid-column: 1 / -1;
+    text-align: right;
+  }
+
+  .button_wall {
+    grid-template-columns: repeat(4, minmax(0, 88px));
+    justify-content: center;
+  }
+
+  .button_wall a,
+  .button_wall img,
+  .button_slot {
+    width: 100%;
+    height: auto;
   }
 }
