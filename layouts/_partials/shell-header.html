@@ -3,7 +3,7 @@
     <span class="pulse_dot" aria-hidden="true"></span>
     <span class="status_bar_label">ELECTRODES CONNECTED</span>
   </a>
-  <div class="status_bar_center">{{ .Params.statusline }}</div>
+  <div class="status_bar_center">{{ if eq .Kind "404" }}SIGNAL · CLEAN · LEAD II · 2000 HZ{{ else }}{{ .Params.statusline }}{{ end }}</div>
   <div class="status_bar_right">
     {{ partial "shell-mobilenav.html" . }}
     <label class="theme_switch">

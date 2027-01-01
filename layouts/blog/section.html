@@ -25,7 +25,13 @@
 
 <section class="page_section" id="archive">
   <h2 class="channel_label"><span class="channel_label_marker"></span><span>CH-03.1</span><strong>ARCHIVE</strong></h2>
-  <p class="links_solid"><a href="/search/">Search the blog</a></p>
+  <label class="search_row">
+    <span><span class="terminal_prompt">$</span>grep -i</span>
+    <input type="search" class="field" data-search-input aria-label="Search the blog" placeholder="Search the blog" maxlength="64" autocomplete="off" />
+  </label>
+  <p class="empty_message" data-search-status role="status"></p>
+  <ul class="link_list archive_list" data-search-results></ul>
+  <div data-search-archive>
   {{ range .RegularPages.GroupByDate "2006" }}
   <h3 class="command_heading archive_year">{{ .Key }}</h3>
   <ul class="link_list archive_list">
@@ -34,10 +40,11 @@
     {{ end }}
   </ul>
   {{ end }}
+  </div>
 </section>
 
 {{ end }}
 
 {{ define "scripts" }}
-<script type="module" src="/js/shell.js"></script>
+<script type="module" src="/js/search.js"></script>
 {{ end }}

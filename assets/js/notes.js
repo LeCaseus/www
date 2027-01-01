@@ -7,24 +7,6 @@ import {
 
 init_shell();
 
-function init_copy_link() {
-  document.querySelectorAll("[data-copy-link]").forEach((button) => {
-    button.addEventListener("click", async () => {
-      const original_label = button.textContent;
-      try {
-        await navigator.clipboard.writeText(button.dataset.permalink);
-        button.textContent = "Copied!";
-      } catch {
-        button.textContent = "Failed";
-      } finally {
-        setTimeout(() => {
-          button.textContent = original_label;
-        }, 1500);
-      }
-    });
-  });
-}
-
 function init_feed_visibility() {
   const tag_list = document.querySelector("[data-notes-tag-list]");
   const cards = [...document.querySelectorAll(".note_card[data-tags]")];
@@ -67,5 +49,4 @@ function init_feed_visibility() {
 }
 
 init_feed_visibility();
-init_copy_link();
 init_relative_timestamps();

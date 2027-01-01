@@ -17,7 +17,7 @@
   <h2 class="channel_label"><span class="channel_label_marker"></span><span>CH-07.1</span><strong>PAGES</strong></h2>
   <ul class="menu_list">
     {{ range site.Pages.ByParam "docid" }}
-    {{ if or (not .Params.docid) (le .Params.docid $.Params.docid) }}{{ continue }}{{ end }}
+    {{ if or (not .Params.docid) (le .Params.docid $.Params.docid) (not (strings.HasPrefix .Params.docid "CV-")) }}{{ continue }}{{ end }}
     {{ if eq .Params.docid "CV-2026-0x0010" }}
     <li>
       <a class="menu_item" href="https://portfolio.cheztervargas.com/" target="_blank" rel="noopener">

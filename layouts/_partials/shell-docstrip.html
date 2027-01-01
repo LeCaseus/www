@@ -14,7 +14,7 @@
   </div>
   <div class="doc_strip_field">
     <dt class="doc_strip_field_label">DOCUMENT ID</dt>
-    <dd class="doc_strip_field_value">{{ if .Params.docid }}{{ .Params.docid }}{{ else if not .Date.IsZero }}{{
+    <dd class="doc_strip_field_value">{{ if eq .Kind "404" }}ERROR{{ else if .Params.docid }}{{ .Params.docid }}{{ else if not .Date.IsZero }}{{
       .Date.Format "2006-01-02" }}{{ end }}</dd>
   </div>
   <div class="doc_strip_field">

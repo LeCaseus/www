@@ -353,12 +353,33 @@ function init_back_to_top() {
   }).observe(document.querySelector("[data-top-sentinel]"));
 }
 
+function init_copy_link() {
+  document.querySelectorAll("[data-copy-link]").forEach((element) => {
+    const original_label = element.textContent;
+    element.addEventListener("click", async (event) => {
+      event.preventDefault();
+      try {
+        await navigator.clipboard.writeText(
+          element.dataset.permalink || element.href,
+        );
+        element.textContent = "Copied!";
+      } catch {
+        element.textContent = "Failed";
+      }
+      setTimeout(() => {
+        element.textContent = original_label;
+      }, 1500);
+    });
+  });
+}
+
 export function init_shell() {
   init_back_to_top();
   init_hero_ecg();
   init_shell_toggle();
   start_clock();
   init_mobile_nav();
+  init_copy_link();
 }
 
 export function matches_tags(el, active_tags) {

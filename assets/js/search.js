@@ -5,6 +5,7 @@ init_shell();
 const input = document.querySelector("[data-search-input]");
 const status = document.querySelector("[data-search-status]");
 const results = document.querySelector("[data-search-results]");
+const archive = document.querySelector("[data-search-archive]");
 let entries = [];
 
 function render_result({ url, title }) {
@@ -18,6 +19,7 @@ function render_result({ url, title }) {
 
 function search() {
   const term = input.value.trim().toLowerCase();
+  archive.hidden = Boolean(term);
   if (!term) {
     results.replaceChildren();
     status.textContent = "";
