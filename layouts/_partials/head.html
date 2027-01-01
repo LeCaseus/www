@@ -26,11 +26,11 @@
 {{ with resources.Get "css/mobile.css" | minify | fingerprint }}
 <link rel="stylesheet" href="{{ .RelPermalink }}" media="(max-width: 53.25em), (max-height: 600px)" />
 {{ end }}
-<link rel="icon" href="/favicons/16x16.ico" sizes="16x16" type="image/x-icon" />
-<link rel="icon" href="/favicons/32x32.ico" sizes="32x32" type="image/x-icon" />
-<link rel="icon" href="/favicons/48x48.ico" sizes="48x48" type="image/x-icon" />
-<link rel="apple-touch-icon" href="/favicons/180x180.ico" />
-<link rel="icon" href="/favicons/512x512.ico" sizes="512x512" type="image/x-icon" />
+<link rel="icon" href="/favicons/16x16.png" sizes="16x16" type="image/png" />
+<link rel="icon" href="/favicons/32x32.png" sizes="32x32" type="image/png" />
+<link rel="icon" href="/favicons/48x48.png" sizes="48x48" type="image/png" />
+<link rel="apple-touch-icon" href="/favicons/180x180.png" />
+<link rel="icon" href="/favicons/512x512.png" sizes="512x512" type="image/png" />
 <link rel="webmention" href="https://cheztervargas.com/api/webmention" />
 <link rel="author" href="https://cheztervargas.com/" />
 {{ with site.Home.OutputFormats.Get "rss" }}

@@ -10,6 +10,11 @@
   <channel>
     <title>{{ .Title | htmlEscape }}</title>
     <link>{{ .Permalink }}</link>
+    <image>
+      <url>{{ "favicons/512x512.png" | absURL }}</url>
+      <title>{{ .Title | htmlEscape }}</title>
+      <link>{{ .Permalink }}</link>
+    </image>
     <atom:link href="{{ (.OutputFormats.Get "rss").Permalink }}" rel="self" type="application/rss+xml" />
     <description>{{ .Description | default .Site.Title | htmlEscape }}</description>
     <generator>Hugo</generator>
