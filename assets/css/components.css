@@ -545,6 +545,15 @@ h2.channel_label {
   min-width: 0;
 }
 
+.search_row + .empty_message:empty {
+  margin: 0;
+  padding: 0;
+}
+
+[data-search-archive] > .archive_year:first-child {
+  margin-top: 24px;
+}
+
 .top_sentinel {
   height: 1px;
 }
